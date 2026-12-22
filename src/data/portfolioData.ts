@@ -1,4 +1,5 @@
 export const HAS_RESUME_PDF = false;
+export const HAS_SEER_TRENDS_IMAGE = false;
 
 export interface ProfileLinks {
   email: string;
@@ -28,7 +29,9 @@ export interface ProjectItem {
   id: string;
   title: string;
   description: string;
-  visualType: 'seer-trends' | 'aiu-app' | 'numerical' | 'finance' | 'worksheets';
+  visualType?: 'aiu-app' | 'numerical' | 'finance' | 'worksheets';
+  imageSrc?: string;
+  imageAlt?: string;
   tags: string[];
   featured: boolean;
   repoUrl?: string;
@@ -40,7 +43,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'SEER Cancer Data Analysis',
     description:
       'Python pipeline that cleans and analyses 4.2 million patient records (2000–2023) across breast, liver, lung, prostate and stomach cancers, with descriptive statistics, trends, figures and a report.',
-    visualType: 'seer-trends',
+    imageSrc: HAS_SEER_TRENDS_IMAGE ? '/seer-trends.png' : undefined,
+    imageAlt:
+      'Incidence trends for breast, liver, lung, prostate and stomach cancers from 2000 to 2023 based on 4.2 million SEER records',
     tags: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SEER*Stat'],
     featured: true,
     repoUrl: 'https://github.com/sumitkumar739382-dotcom/SEER-Cancer-Analysis',
@@ -135,7 +140,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
     role: 'Statistics Research Intern',
     organization: 'Department of Statistics, BHU',
     period: 'June 2026',
-    detail: 'Supervisor: Prof. Sanjay Kumar Singh.',
+    detail:
+      'Supervisor: Prof. Sanjay Kumar Singh. Compared breast, liver, lung, prostate and stomach cancers using 4.2 million SEER records. Built a data cleaning pipeline in Python and analysed incidence trends over 2000–2023.',
   },
   {
     id: 'the-debuggers-cofounder',

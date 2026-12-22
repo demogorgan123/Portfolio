@@ -66,22 +66,30 @@
 }
 
 .name-molten-sweep {
-  background-image: linear-gradient(
-    110deg,
-    #f4f4f6 0%,
-    #f4f4f6 36%,
-    #f2b705 47%,
-    #ffe58f 52%,
-    #e58a1e 57%,
-    #f4f4f6 68%,
-    #f4f4f6 100%
-  );
-  background-size: 280% 100%;
-  background-position: 140% 50%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: molten-sweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
+  color: #f4f4f6;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .name-molten-sweep {
+      background-image: linear-gradient(
+        110deg,
+        #f4f4f6 0%,
+        #f4f4f6 36%,
+        #f2b705 47%,
+        #ffe58f 52%,
+        #e58a1e 57%,
+        #f4f4f6 68%,
+        #f4f4f6 100%
+      );
+      background-size: 280% 100%;
+      background-position: 140% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: molten-sweep 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
+    }
+  }
 }
 
 /* 3. Scroll-drawn golden rune heading rule */
@@ -256,4 +264,137 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #343a47;
+}
+
+/* Clean print stylesheet: white background, dark readable ink, no effects, no sticky header, no blank first page */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .min-h-screen {
+    min-height: 0 !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  header {
+    position: static !important;
+    top: auto !important;
+    background: #ffffff !important;
+    border-color: #d1d5db !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Hide particles, rings, glowing borders, and candle animation */
+  canvas,
+  .print-hide,
+  .shield-card-glow,
+  .time-ring-outer,
+  .time-ring-mid,
+  .time-ring-inner,
+  .rune-rule {
+    display: none !important;
+  }
+
+  .candle-flame {
+    animation: none !important;
+  }
+
+  .name-molten-sweep {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+    background: none !important;
+    animation: none !important;
+  }
+
+  /* Flatten dark surfaces to white with light neutral dividers */
+  section,
+  footer,
+  main,
+  article,
+  figure,
+  [class*="bg-[#08090B]"],
+  [class*="bg-[#0B0D10]"],
+  [class*="bg-[#0B0D11]"],
+  [class*="bg-[#101216]"],
+  [class*="bg-[#14171D]"],
+  [class*="bg-[#16191F]"],
+  [class*="bg-[#1C2029]"] {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  /* Readable dark ink on white paper */
+  h1,
+  h2,
+  h3,
+  h4,
+  [class*="text-[#F4F4F6]"],
+  [class*="text-[#E4E7EE]"],
+  [class*="text-[#D0D5DE]"] {
+    color: #111827 !important;
+    -webkit-text-fill-color: #111827 !important;
+  }
+
+  p,
+  li,
+  span,
+  a,
+  [class*="text-[#A1A7B4]"],
+  [class*="text-[#949BA9]"],
+  [class*="text-[#787F8E]"] {
+    color: #374151 !important;
+  }
+
+  /* Accessible dark amber accent on white */
+  [class*="text-[#F2B705]"] {
+    color: #8a6100 !important;
+  }
+
+  [class*="bg-[#F2B705]"] {
+    background: #f3f4f6 !important;
+    color: #111827 !important;
+    border: 1px solid #9ca3af !important;
+  }
+
+  [class*="border-[#232730]"],
+  [class*="border-[#2D3340]"],
+  [class*="border-[#3A404D]"],
+  [class*="divide-[#232730]"] > * {
+    border-color: #d1d5db !important;
+  }
+
+  /* Avoid awkward splits inside individual cards/figures, without pushing entire sections to page 2 */
+  article,
+  figure,
+  .shield-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  section {
+    break-inside: auto !important;
+    page-break-inside: auto !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* Keep SVG lines readable on white */
+  svg text {
+    fill: #1f2937 !important;
+  }
 }

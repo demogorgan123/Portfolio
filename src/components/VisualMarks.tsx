@@ -306,60 +306,9 @@ export function HeroStatisticalCanvas() {
   );
 }
 
-export function ProjectVisual({ type }: { type: ProjectItem['visualType'] }) {
-  if (type === 'seer-trends') {
-    return (
-      <svg
-        viewBox="0 0 640 200"
-        className="block h-full w-full"
-        role="img"
-        aria-label="Schematic multi-line cohort chart representing 2000 to 2023 cancer data analysis"
-      >
-        <rect width="640" height="200" fill="#0B0D11" />
-        {[36, 72, 108, 144, 176].map((y) => (
-          <line key={y} x1="32" x2="608" y1={y} y2={y} stroke="#191D26" strokeWidth="1" />
-        ))}
-        <path
-          d="M 32 134 C 140 120, 260 106, 380 112 S 520 90, 608 78"
-          fill="none"
-          stroke="#F2B705"
-          strokeWidth="2.5"
-        />
-        <path
-          d="M 32 88 C 140 94, 260 106, 380 126 S 520 144, 608 150"
-          fill="none"
-          stroke="#9CA3B2"
-          strokeWidth="1.6"
-        />
-        <path
-          d="M 32 114 C 140 102, 260 84, 380 98 S 520 108, 608 102"
-          fill="none"
-          stroke="#5C6578"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M 32 158 C 140 150, 260 138, 380 130 S 520 122, 608 118"
-          fill="none"
-          stroke="#464E5F"
-          strokeWidth="1.4"
-          strokeDasharray="4 4"
-        />
-        <path
-          d="M 32 168 C 140 164, 260 158, 380 156 S 520 150, 608 154"
-          fill="none"
-          stroke="#353C4A"
-          strokeWidth="1.4"
-        />
-        <g fontFamily="IBM Plex Mono, monospace" fontSize="11" fill="#949BA9">
-          <text x="32" y="192">2000</text>
-          <text x="320" y="192" textAnchor="middle">Illustrative Layout (5 Cancer Types)</text>
-          <text x="608" y="192" textAnchor="end">2023</text>
-        </g>
-      </svg>
-    );
-  }
-
+export function ProjectVisual({ type }: { type: NonNullable<ProjectItem['visualType']> }) {
   // 'aiu-app' schematic mobile screens preview
+  void type;
   return (
     <svg
       viewBox="0 0 640 200"

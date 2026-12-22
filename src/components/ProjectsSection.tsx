@@ -25,9 +25,19 @@ export function ProjectsSection() {
               key={project.id}
               className="flex flex-col rounded-xl border border-[#232730] bg-[#101216] transition-colors duration-200 hover:border-[#3A4150]"
             >
-              <div className="h-48 overflow-hidden border-b border-[#232730] bg-[#0B0D11] sm:h-52">
-                <ProjectVisual type={project.visualType} />
-              </div>
+              {project.imageSrc ? (
+                <div className="h-48 overflow-hidden border-b border-[#232730] bg-[#0B0D11] sm:h-52">
+                  <img
+                    src={project.imageSrc}
+                    alt={project.imageAlt ?? project.title}
+                    className="block h-full w-full object-cover"
+                  />
+                </div>
+              ) : project.visualType ? (
+                <div className="h-48 overflow-hidden border-b border-[#232730] bg-[#0B0D11] sm:h-52">
+                  <ProjectVisual type={project.visualType} />
+                </div>
+              ) : null}
 
               <div className="flex flex-1 flex-col justify-between p-6">
                 <div>

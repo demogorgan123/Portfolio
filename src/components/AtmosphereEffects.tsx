@@ -155,7 +155,7 @@ export function HeroEmbers() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      className="print-hide pointer-events-none absolute inset-0 z-0 h-full w-full"
     />
   );
 }
@@ -230,7 +230,7 @@ export function TimeRingsBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
+      className="print-hide pointer-events-none fixed inset-0 z-0 flex items-center justify-center overflow-hidden"
     >
       <svg
         viewBox="0 0 1200 1200"
@@ -456,7 +456,7 @@ export function FooterSnow() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+      className="print-hide pointer-events-none absolute inset-0 z-0 h-full w-full"
     />
   );
 }
@@ -582,7 +582,7 @@ export function DragonEmberBurst() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-50 h-full w-full"
+      className="print-hide pointer-events-none fixed inset-0 z-50 h-full w-full"
     />
   );
 }
