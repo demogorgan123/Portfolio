@@ -1,5 +1,5 @@
 export const HAS_RESUME_PDF = false;
-export const HAS_SEER_TRENDS_IMAGE = false;
+export const HAS_SEER_TRENDS_IMAGE = true;
 
 export interface ProfileLinks {
   email: string;
@@ -17,6 +17,7 @@ export const PROFILE = {
     "I'm a third-year undergraduate working where statistics meets computing: cleaning real data, analysing it, and building things with it.",
   about:
     'Exploring research in biostatistics and statistical computing. Currently learning Power BI and extending my cancer data project with survival analysis.',
+  photo: '/assets/aistudio/IMG-20260410-WA0248__1__e1f65dee.jpg',
   links: {
     email: 'sumitkumar739382@gmail.com',
     linkedin: 'https://www.linkedin.com/in/sumitkumar13',
@@ -43,9 +44,9 @@ export const PROJECTS: ProjectItem[] = [
     title: 'SEER Cancer Data Analysis',
     description:
       'Python pipeline that cleans and analyses 4.2 million patient records (2000–2023) across breast, liver, lung, prostate and stomach cancers, with descriptive statistics, trends, figures and a report.',
-    imageSrc: HAS_SEER_TRENDS_IMAGE ? '/seer-trends.png' : undefined,
+    imageSrc: HAS_SEER_TRENDS_IMAGE ? '/assets/aistudio/seer-trends_3fe24a94.png' : undefined,
     imageAlt:
-      'Incidence trends for breast, liver, lung, prostate and stomach cancers from 2000 to 2023 based on 4.2 million SEER records',
+      'SEER cancer records by year of diagnosis, 2000 to 2023; liver shows the largest increase.',
     tags: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SEER*Stat'],
     featured: true,
     repoUrl: 'https://github.com/sumitkumar739382-dotcom/SEER-Cancer-Analysis',

@@ -1,4 +1,6 @@
-import { ArrowUpRight, Github } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowUpRight, Github, X, ZoomIn } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { ProjectVisual } from './VisualMarks';
 import {
@@ -28,8 +30,18 @@ function renderProjectDescription(id: string, description: string) {
 }
 
 export function ProjectsSection() {
+  const [enlargedImage, setEnlargedImage] = useState<{ src: string; alt: string } | null>(null);
   const featured = PROJECTS.filter((p) => p.featured);
   const more = PROJECTS.filter((p) => !p.featured);
+
+  useEffect(() => {
+    if (!enlargedImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setEnlargedImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [enlargedImage]);
 
   return (
     <section id="projects" className="relative border-b border-[#2A354D] bg-[#0D111A]/90 py-20 lg:py-24">
@@ -52,13 +64,30 @@ export function ProjectsSection() {
               className="rich-card flex flex-col rounded-xl"
             >
               {project.imageSrc ? (
-                <div className="relative z-10 h-48 overflow-hidden border-b border-[#2A354D] bg-[#101726] sm:h-52">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEnlargedImage({
+                      src: project.imageSrc!,
+                      alt: project.imageAlt ?? project.title,
+                    })
+                  }
+                  aria-label={`Enlarge image: ${project.imageAlt ?? project.title}`}
+                  className="group relative z-10 block w-full cursor-zoom-in overflow-hidden border-b border-[#2A354D] bg-[#0B0F17] p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FBBF24]"
+                >
                   <img
                     src={project.imageSrc}
                     alt={project.imageAlt ?? project.title}
-                    className="block h-full w-full object-cover"
+                    className="block h-auto w-full object-contain"
                   />
-                </div>
+                  <span
+                    aria-hidden="true"
+                    className="print-hide absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md border border-[#334361] bg-[#0D111A]/90 px-2.5 py-1 text-xs font-medium text-[#E2E8F0] backdrop-blur-sm transition-colors group-hover:border-[#FBBF24] group-hover:text-[#FBBF24]"
+                  >
+                    <ZoomIn className="h-3.5 w-3.5" />
+                    Tap to enlarge
+                  </span>
+                </button>
               ) : project.visualType ? (
                 <div className="relative z-10 h-48 overflow-hidden border-b border-[#2A354D] bg-[#101726] sm:h-52">
                   <ProjectVisual type={project.visualType} />
@@ -154,6 +183,38 @@ export function ProjectsSection() {
           </div>
         </div>
       </ScrollReveal>
+
+      {/* Enlarged chart lightbox modal */}
+      {enlargedImage &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Enlarged project figure"
+            onClick={() => setEnlargedImage(null)}
+            className="print-hide fixed inset-0 z-50 flex items-center justify-center bg-[#060910]/92 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl rounded-2xl border border-[#334361] bg-[#0B0F17] p-3 shadow-2xl sm:p-5"
+            >
+              <button
+                type="button"
+                onClick={() => setEnlargedImage(null)}
+                aria-label="Close enlarged image"
+                className="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#334361] bg-[#0D111A]/90 text-[#F1F5F9] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+              <img
+                src={enlargedImage.src}
+                alt={enlargedImage.alt}
+                className="mx-auto block max-h-[82vh] w-full object-contain"
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

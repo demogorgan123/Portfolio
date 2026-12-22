@@ -113,11 +113,23 @@ export function HeroSection() {
                 <SectionHeadingRule />
               </div>
             </div>
-            <div className="md:col-span-8">
-              <p className="max-w-2xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
-                {PROFILE.about}
-              </p>
-              <OpenBookCandle />
+            <div className="md:col-span-8 flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
+              <div className="flex-1 min-w-0">
+                <p className="max-w-xl text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
+                  {PROFILE.about}
+                </p>
+                <OpenBookCandle />
+              </div>
+
+              <div className="rich-card w-56 shrink-0 self-start overflow-hidden rounded-2xl p-1.5 sm:w-60">
+                <div className="relative z-10 overflow-hidden rounded-xl border border-[#2A354D] bg-[#0F1624]">
+                  <img
+                    src={PROFILE.photo}
+                    alt={`Portrait of ${PROFILE.name}`}
+                    className="block aspect-square w-full object-cover object-top"
+                  />
+                </div>
+              </div>
             </div>
           </div>
         </ScrollReveal>
