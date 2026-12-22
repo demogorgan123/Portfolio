@@ -1,19 +1,24 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { HAS_RESUME_PDF, PROFILE } from '../data/portfolioData';
-import { BLOG_POSTS } from '../data/blogPosts';
+import { PWAInstallButton } from './PWAInstallButton';
 
-const NAV_LINKS = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Resume', href: '#resume' },
-  ...(BLOG_POSTS.length > 0 ? [{ label: 'Blog', href: '#blog' }] : []),
-  { label: 'Contact', href: '#contact' },
-];
+interface NavbarProps {
+  showBlog: boolean;
+  onNavigate?: (path: string) => void;
+}
 
-export function Navbar() {
+export function Navbar({ showBlog, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = [
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Resume', href: '#resume' },
+    ...(showBlog ? [{ label: 'Blog', href: '#blog' }] : []),
+    { label: 'Contact', href: '#contact' },
+  ];
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -24,12 +29,21 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [mobileOpen]);
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    if (onNavigate && window.location.pathname !== '/') {
+      e.preventDefault();
+      onNavigate(`/${hash}`);
+    }
+    setMobileOpen(false);
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[#2A354D] bg-[#0D111A]/88 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#2A354D] bg-[#0D111A]/88 backdrop-blur-md safe-top safe-x">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single text element wordmark */}
         <a
-          href="#top"
+          href="/#top"
+          onClick={(e) => handleNavClick(e, '#top')}
           className="name-molten-sweep font-display text-xl font-bold tracking-tight whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
         >
           {PROFILE.name}
@@ -37,10 +51,11 @@ export function Navbar() {
 
         {/* Zone 2: Concise single-line nav links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-          {NAV_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={`/${link.href}`}
+              onClick={(e) => handleNavClick(e, link.href)}
               className="text-[15px] font-medium text-[#CBD5E1] transition-colors duration-150 hover:text-[#FBBF24] whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
             >
               {link.label}
@@ -60,7 +75,8 @@ export function Navbar() {
             </a>
           ) : (
             <a
-              href="#contact"
+              href="/#contact"
+              onClick={(e) => handleNavClick(e, '#contact')}
               className="btn-ember-gradient hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D111A]"
             >
               Contact Me
@@ -86,11 +102,11 @@ export function Navbar() {
           className="border-t border-[#2A354D] bg-[#121826] px-4 py-4 sm:px-6 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
+                href={`/${link.href}`}
+                onClick={(e) => handleNavClick(e, link.href)}
                 className="flex h-11 items-center rounded-md px-2 text-base font-medium text-[#CBD5E1] transition-colors hover:bg-[#182032] hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
               >
                 {link.label}
@@ -107,13 +123,14 @@ export function Navbar() {
               </a>
             ) : (
               <a
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
+                href="/#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
                 className="btn-ember-gradient mt-2 inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-semibold"
               >
                 Contact Me
               </a>
             )}
+            <PWAInstallButton className="mt-2 h-11 w-full justify-center" />
           </nav>
         </div>
       )}

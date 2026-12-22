@@ -49,6 +49,20 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Safe-area inset helpers for notched phones & standalone PWA mode */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-x {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
 /* Soft ambient radial glows behind hero & section headings */
 .hero-ambient-glow {
   background:
@@ -357,14 +371,40 @@
   animation: candle-flicker 3.2s ease-in-out infinite;
 }
 
+/* Gentle slow drift for lights easter egg specks */
+@keyframes lights-speck-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(18px, -68px, 0);
+    opacity: 0;
+  }
+}
+
+.lights-speck {
+  animation: lights-speck-drift 5.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-slow,
   .name-molten-sweep,
   .time-ring-outer,
   .time-ring-mid,
   .time-ring-inner,
-  .candle-flame {
+  .candle-flame,
+  .lights-speck {
     animation: none;
+  }
+  .lights-speck {
+    display: none;
   }
   .scroll-reveal {
     opacity: 1;

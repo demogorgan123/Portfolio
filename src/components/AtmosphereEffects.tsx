@@ -57,12 +57,13 @@ export function HeroEmbers() {
       const rect = parent.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const isMobile = width < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 768 ? 15 : 40;
+      const targetCount = isMobile ? 9 : 30;
       if (embers.length !== targetCount) {
         embers = Array.from({ length: targetCount }, () => createEmber(true));
       }
@@ -593,12 +594,13 @@ export function FooterSnow() {
       const rect = parent.getBoundingClientRect();
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const isMobile = width < 768;
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 768 ? 12 : 28;
+      const targetCount = isMobile ? 7 : 20;
       if (flakes.length !== targetCount) {
         flakes = Array.from({ length: targetCount }, () => createFlake(true));
       }
@@ -735,12 +737,13 @@ export function DragonEmberBurst() {
 
     const width = window.innerWidth;
     const height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const isMobile = width < 768;
+    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = width < 768 ? 42 : 90;
+    const count = isMobile ? 26 : 70;
     const colors = ['#F2B705', '#FFD166', '#FB923C', '#F59E0B', '#FEF08A'];
 
     const sparks = Array.from({ length: count }, () => ({
@@ -931,6 +934,246 @@ export function OpenBookCandle() {
           </p>
         </div>
       </button>
+    </div>
+  );
+}
+
+interface BulbSpec {
+  id: string;
+  letter?: string;
+  color: string;
+  glow: string;
+  dropPx: number;
+  flanking?: boolean;
+}
+
+const STRING_BULBS: BulbSpec[] = [
+  { id: 'f1', color: '#A78BFA', glow: 'rgba(167, 139, 250, 0.72)', dropPx: 14, flanking: true },
+  { id: 'f2', color: '#38BDF8', glow: 'rgba(56, 189, 248, 0.72)', dropPx: 22, flanking: true },
+  { id: 's', letter: 'S', color: '#EF4444', glow: 'rgba(239, 68, 68, 0.85)', dropPx: 28 },
+  { id: 'u', letter: 'U', color: '#FBBF24', glow: 'rgba(251, 191, 36, 0.85)', dropPx: 32 },
+  { id: 'm', letter: 'M', color: '#34D399', glow: 'rgba(52, 211, 153, 0.85)', dropPx: 34 },
+  { id: 'i', letter: 'I', color: '#60A5FA', glow: 'rgba(96, 165, 250, 0.85)', dropPx: 31 },
+  { id: 't', letter: 'T', color: '#FB923C', glow: 'rgba(251, 146, 60, 0.85)', dropPx: 26 },
+  { id: 'f3', color: '#F87171', glow: 'rgba(248, 113, 113, 0.72)', dropPx: 20, flanking: true },
+  { id: 'f4', color: '#FBBF24', glow: 'rgba(251, 191, 36, 0.72)', dropPx: 14, flanking: true },
+];
+
+const DRIFT_SPECKS = [
+  { left: '10%', top: '34%', size: 3, delay: '0s', duration: '5.4s', color: '#BFDBFE' },
+  { left: '21%', top: '62%', size: 2.5, delay: '0.7s', duration: '4.8s', color: '#FECACA' },
+  { left: '34%', top: '44%', size: 3.5, delay: '1.1s', duration: '5.8s', color: '#E2E8F0' },
+  { left: '47%', top: '72%', size: 2.5, delay: '0.3s', duration: '5.1s', color: '#93C5FD' },
+  { left: '58%', top: '38%', size: 3, delay: '1.4s', duration: '5.5s', color: '#FCA5A5' },
+  { left: '69%', top: '66%', size: 2.5, delay: '0.9s', duration: '4.9s', color: '#E2E8F0' },
+  { left: '81%', top: '46%', size: 3.5, delay: '0.5s', duration: '5.6s', color: '#BFDBFE' },
+  { left: '90%', top: '70%', size: 2.5, delay: '1.2s', duration: '5.2s', color: '#FECACA' },
+  { left: '15%', top: '80%', size: 2, delay: '0.2s', duration: '5.0s', color: '#CBD5E1' },
+  { left: '75%', top: '28%', size: 2.5, delay: '1.6s', duration: '5.3s', color: '#93C5FD' },
+];
+
+interface LightsEasterEggProps {
+  active: boolean;
+  onActivate: () => void;
+  onDismiss: () => void;
+}
+
+/**
+ * Hidden 1980s supernatural-mystery inspired easter egg.
+ * Triggered by typing "lights" on keyboard or long-pressing the footer copyright line.
+ * Gently lights S-U-M-I-T (<= 2 changes/sec), dims to a cool red-blue tint with drifting specks,
+ * and restores after 6 seconds or on Escape / tap. Respects prefers-reduced-motion.
+ */
+export function LightsEasterEgg({ active, onActivate, onDismiss }: LightsEasterEggProps) {
+  const [litCount, setLitCount] = useState(0);
+  const [dimmed, setDimmed] = useState(false);
+  const [fadingOut, setFadingOut] = useState(false);
+  const [reduced, setReduced] = useState(false);
+
+  // Keyboard trigger: typing "lights"
+  useEffect(() => {
+    let buffer = '';
+    const secret = 'lights';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
+        buffer = (buffer + e.key.toLowerCase()).slice(-secret.length);
+        if (buffer === secret) {
+          buffer = '';
+          onActivate();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onActivate]);
+
+  // Sequence & Escape dismissal
+  useEffect(() => {
+    if (!active) {
+      setLitCount(0);
+      setDimmed(false);
+      setFadingOut(false);
+      return;
+    }
+
+    const isReduced = prefersReducedMotion();
+    setReduced(isReduced);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onDismiss();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    const timers: number[] = [];
+
+    if (isReduced) {
+      // Show all bulbs lit steadily without flicker or drifting
+      setLitCount(5);
+      setDimmed(true);
+      timers.push(window.setTimeout(() => setFadingOut(true), 5500));
+      timers.push(window.setTimeout(() => onDismiss(), 6000));
+    } else {
+      // Strictly 600ms between state changes (1.67 changes/sec, never > 2/sec)
+      timers.push(window.setTimeout(() => setLitCount(1), 600));
+      timers.push(window.setTimeout(() => setLitCount(2), 1200));
+      timers.push(window.setTimeout(() => setLitCount(3), 1800));
+      timers.push(window.setTimeout(() => setLitCount(4), 2400));
+      timers.push(window.setTimeout(() => setLitCount(5), 3000));
+      timers.push(window.setTimeout(() => setDimmed(true), 3600));
+      timers.push(window.setTimeout(() => setFadingOut(true), 5400));
+      timers.push(window.setTimeout(() => onDismiss(), 6000));
+    }
+
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      timers.forEach((id) => window.clearTimeout(id));
+    };
+  }, [active, onDismiss]);
+
+  if (!active) return null;
+
+  const letterOrder = ['S', 'U', 'M', 'I', 'T'];
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      aria-label="Coloured string lights spelling S-U-M-I-T. Press Escape or tap anywhere to return to normal."
+      onClick={onDismiss}
+      className={`print-hide fixed inset-0 z-50 cursor-pointer select-none transition-opacity duration-500 ${
+        fadingOut ? 'opacity-0' : 'opacity-100'
+      }`}
+    >
+      {/* Cool red-blue atmospheric dim overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 transition-opacity duration-700"
+        style={{
+          opacity: dimmed ? 1 : 0.25,
+          background: dimmed
+            ? 'radial-gradient(60% 55% at 18% 22%, rgba(185, 28, 28, 0.32) 0%, transparent 72%), radial-gradient(65% 60% at 84% 78%, rgba(29, 78, 216, 0.36) 0%, transparent 72%), rgba(7, 12, 24, 0.56)'
+            : 'rgba(7, 12, 24, 0.22)',
+        }}
+      />
+
+      {/* A few drifting translucent specks (skipped under prefers-reduced-motion) */}
+      {!reduced && dimmed && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          {DRIFT_SPECKS.map((s, idx) => (
+            <span
+              key={idx}
+              className="lights-speck absolute rounded-full"
+              style={{
+                left: s.left,
+                top: s.top,
+                width: `${s.size}px`,
+                height: `${s.size}px`,
+                backgroundColor: s.color,
+                boxShadow: `0 0 8px ${s.color}`,
+                animationDelay: s.delay,
+                animationDuration: s.duration,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      {/* String of coloured bulbs across the top edge */}
+      <div className="pointer-events-none relative mx-auto w-full max-w-5xl px-4 pt-2 sm:px-8 safe-top safe-x">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1000 54"
+          preserveAspectRatio="none"
+          className="block h-12 w-full overflow-visible"
+        >
+          <path
+            d="M 0 10 Q 500 54 1000 10"
+            fill="none"
+            stroke="#1E293B"
+            strokeWidth="2.5"
+          />
+        </svg>
+
+        <div className="-mt-10 flex items-start justify-around px-2 sm:justify-between sm:px-6">
+          {STRING_BULBS.map((bulb) => {
+            const letterIdx = bulb.letter ? letterOrder.indexOf(bulb.letter) : -1;
+            const isLetterBulb = letterIdx >= 0;
+            const isLit = isLetterBulb ? litCount > letterIdx : dimmed;
+            const isCurrent = isLetterBulb && litCount === letterIdx + 1 && !reduced;
+
+            return (
+              <div
+                key={bulb.id}
+                style={{ marginTop: `${bulb.dropPx}px` }}
+                className={`flex flex-col items-center ${bulb.flanking ? 'hidden sm:flex' : 'flex'}`}
+              >
+                {/* Small bulb socket */}
+                <span className="h-2 w-2.5 rounded-t-[2px] bg-[#334155]" />
+                {/* Vintage rounded bulb */}
+                <span
+                  className="block h-6 w-4 rounded-b-full rounded-t-[5px] border transition-[background-color,box-shadow,opacity,border-color] duration-500 sm:h-7 sm:w-[18px]"
+                  style={{
+                    backgroundColor: isLit ? bulb.color : '#1E293B',
+                    borderColor: isLit ? '#F8FAFC' : '#334155',
+                    opacity: isLit ? 1 : 0.48,
+                    boxShadow: isLit
+                      ? `0 0 ${isCurrent ? '24px 6px' : '16px 3px'} ${bulb.glow}`
+                      : 'none',
+                  }}
+                />
+                {bulb.letter && (
+                  <span
+                    className="mt-2 font-mono text-xs font-bold tracking-wider transition-[color,opacity,text-shadow] duration-500 sm:text-sm"
+                    style={{
+                      color: isLit ? '#F8FAFC' : '#64748B',
+                      opacity: isLit ? 1 : 0.45,
+                      textShadow: isLit ? `0 0 12px ${bulb.glow}` : 'none',
+                    }}
+                  >
+                    {bulb.letter}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

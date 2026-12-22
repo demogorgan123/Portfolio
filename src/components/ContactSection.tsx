@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
-import { BLOG_POSTS } from '../data/blogPosts';
 import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
-export function ContactSection() {
+export function ContactSection({ hasBlogPosts = false }: { hasBlogPosts?: boolean }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const sectionNumber = BLOG_POSTS.length > 0 ? '06' : '05';
+  const sectionNumber = hasBlogPosts ? '06' : '05';
 
   const handleCopyEmail = async () => {
     try {
