@@ -6,8 +6,166 @@ import {
   EXPERIENCE,
   HAS_RESUME_PDF,
   PROFILE,
+  type SgpaPoint,
 } from '../data/portfolioData';
 import { SectionHeadingRule } from './AtmosphereEffects';
+
+function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
+  const width = 460;
+  const height = 196;
+  const padLeft = 36;
+  const padRight = 24;
+  const padTop = 22;
+  const padBottom = 34;
+
+  const plotW = width - padLeft - padRight;
+  const plotH = height - padTop - padBottom;
+
+  const xFor = (idx: number) => {
+    if (data.length <= 1) return padLeft + plotW / 2;
+    return padLeft + 26 + (idx / (data.length - 1)) * (plotW - 52);
+  };
+
+  // Strict 0 to 10 y-axis so differences are not exaggerated
+  const yFor = (val: number) => padTop + (1 - val / 10) * plotH;
+
+  const points = data.map((d, i) => ({
+    ...d,
+    x: xFor(i),
+    y: yFor(d.value),
+  }));
+
+  const linePath = points
+    .map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
+    .join(' ');
+
+  const cgpaY = yFor(cgpa);
+  const ticks = [0, 2, 4, 6, 8, 10];
+  const srSummary = `Semester-wise SGPA on a 0 to 10 scale: ${data
+    .map((d) => `${d.semester} ${d.value.toFixed(2)}`)
+    .join(', ')}. Cumulative CGPA is ${cgpa.toFixed(2)}.`;
+
+  return (
+    <figure className="mt-4 rounded-lg border border-[#232730] bg-[#101216] p-4">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <figcaption className="text-xs font-medium text-[#F4F4F6]">
+          Semester-wise SGPA
+        </figcaption>
+        <span className="font-mono text-[11px] text-[#949BA9] tabular-nums">
+          Dashed line: CGPA {cgpa.toFixed(2)}
+        </span>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="block h-auto max-h-[200px] w-full"
+        role="img"
+        aria-label={srSummary}
+      >
+        <title>Semester-wise SGPA line chart</title>
+        <desc>{srSummary}</desc>
+
+        {/* Horizontal gridlines & y-axis labels (0–10) */}
+        {ticks.map((tick) => {
+          const y = yFor(tick);
+          return (
+            <g key={tick}>
+              <line
+                x1={padLeft}
+                x2={width - padRight}
+                y1={y}
+                y2={y}
+                stroke={tick === 0 ? '#323846' : '#1D222B'}
+                strokeWidth="1"
+              />
+              <text
+                x={padLeft - 8}
+                y={y + 3.5}
+                textAnchor="end"
+                fill="#949BA9"
+                fontSize="10.5"
+                fontFamily="IBM Plex Mono, monospace"
+              >
+                {tick}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Y-axis spine */}
+        <line
+          x1={padLeft}
+          x2={padLeft}
+          y1={padTop}
+          y2={padTop + plotH}
+          stroke="#323846"
+          strokeWidth="1"
+        />
+
+        {/* Dashed horizontal CGPA reference line */}
+        <line
+          x1={padLeft}
+          x2={width - padRight}
+          y1={cgpaY}
+          y2={cgpaY}
+          stroke="#A1A7B4"
+          strokeWidth="1.2"
+          strokeDasharray="4 4"
+          strokeOpacity="0.85"
+        />
+
+        {/* SGPA connecting line */}
+        <path
+          d={linePath}
+          fill="none"
+          stroke="#F2B705"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Data points & clean non-overlapping value labels */}
+        {points.map((p) => {
+          const placeAbove = p.value >= cgpa + 0.15;
+          const labelY = placeAbove ? p.y - 10 : p.y + 18;
+          return (
+            <g key={p.semester}>
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r="4.5"
+                fill="#08090B"
+                stroke="#F2B705"
+                strokeWidth="2"
+              />
+              <text
+                x={p.x}
+                y={labelY}
+                textAnchor="middle"
+                fill="#F4F4F6"
+                fontSize="11"
+                fontFamily="IBM Plex Mono, monospace"
+              >
+                {p.value.toFixed(2)}
+              </text>
+              <text
+                x={p.x}
+                y={padTop + plotH + 20}
+                textAnchor="middle"
+                fill="#949BA9"
+                fontSize="11"
+                fontFamily="Plus Jakarta Sans, sans-serif"
+              >
+                {p.semester}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+      <p className="sr-only">{srSummary}</p>
+    </figure>
+  );
+}
 
 type ResumeTab = 'all' | 'experience' | 'education' | 'certifications';
 
@@ -128,6 +286,31 @@ export function ResumeSection() {
                           {edu.degree}
                         </h4>
                         <p className="mt-1 text-sm text-[#A1A7B4]">{edu.institution}</p>
+                        {edu.cgpa && (
+                          <p className="mt-2 font-mono text-xs text-[#D0D5DE] tabular-nums">
+                            {edu.cgpa}
+                          </p>
+                        )}
+                        {edu.sgpaSeries && edu.cgpaValue !== undefined && (
+                          <SgpaChart data={edu.sgpaSeries} cgpa={edu.cgpaValue} />
+                        )}
+                        {edu.coursework && edu.coursework.length > 0 && (
+                          <div className="mt-4">
+                            <p className="text-xs font-medium text-[#949BA9]">
+                              Relevant coursework
+                            </p>
+                            <ul className="mt-2 flex flex-wrap gap-2">
+                              {edu.coursework.map((course) => (
+                                <li
+                                  key={course}
+                                  className="rounded-md border border-[#232730] bg-[#101216] px-2.5 py-1 text-xs text-[#D0D5DE]"
+                                >
+                                  {course}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>

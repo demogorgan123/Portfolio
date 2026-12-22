@@ -146,11 +146,20 @@ export const EXPERIENCE: ExperienceEntry[] = [
   },
 ];
 
+export interface SgpaPoint {
+  semester: string;
+  value: number;
+}
+
 export interface EducationEntry {
   id: string;
   degree: string;
   institution: string;
   period: string;
+  cgpa?: string;
+  cgpaValue?: number;
+  sgpaSeries?: SgpaPoint[];
+  coursework?: string[];
 }
 
 export const EDUCATION: EducationEntry[] = [
@@ -159,6 +168,25 @@ export const EDUCATION: EducationEntry[] = [
     degree: 'B.Sc. (Hons) Statistics with Computer Science',
     institution: 'Institute of Science, BHU',
     period: '2024–2028',
+    cgpa: 'CGPA: 8.13 (up to Semester 4)',
+    cgpaValue: 8.13,
+    sgpaSeries: [
+      { semester: 'Sem 1', value: 8.4 },
+      { semester: 'Sem 2', value: 7.9 },
+      { semester: 'Sem 3', value: 8.1 },
+      { semester: 'Sem 4', value: 8.1 },
+    ],
+    coursework: [
+      'Statistical Inference',
+      'Probability Distributions',
+      'Sampling Distributions',
+      'Sample Surveys and Design of Experiments',
+      'Applied Statistics',
+      'Numerical Computing',
+      'Data Structures and Algorithms',
+      'Python Programming for Data Analytics',
+      'C Programming',
+    ],
   },
   {
     id: 'sant-kabir',
