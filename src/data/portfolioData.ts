@@ -20,7 +20,7 @@ export const PROFILE = {
   photo: '/assets/aistudio/IMG-20260410-WA0248__1__e1f65dee.jpg',
   links: {
     email: 'sumitkumar739382@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/sumitkumar13',
+    linkedin: 'https://www.linkedin.com/in/sumit-kumar-b33511348/',
     github: 'https://github.com/sumitkumar739382-dotcom',
     resumePdf: '/resume.pdf',
   } satisfies ProfileLinks,
