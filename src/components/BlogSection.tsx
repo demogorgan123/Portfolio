@@ -9,7 +9,7 @@ import {
   X,
 } from 'lucide-react';
 import { BLOG_POSTS, type BlogPost } from '../data/blogPosts';
-import { SectionHeadingRule } from './AtmosphereEffects';
+import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 export function BlogSection() {
   const [selectedBlogId, setSelectedBlogId] = useState<string | null>(null);
@@ -75,21 +75,23 @@ export function BlogSection() {
   };
 
   return (
-    <section id="blog" className="border-b border-[#232730] bg-[#0B0D10]/85 py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="blog" className="relative border-b border-[#2A354D] bg-[#121826]/92 py-20 lg:py-24">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="text-xs font-medium text-[#F2B705]">05. Blog</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-4xl">
+          <div className="heading-ambient-glow">
+            <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">05. Blog</p>
+            <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Notes &amp; Writing
             </h2>
-            <SectionHeadingRule />
+            <div className="relative z-10">
+              <SectionHeadingRule />
+            </div>
           </div>
 
           {showSearch && (
             <div className="relative w-full sm:w-72 shrink-0">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#949BA9]"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#CBD5E1]"
                 aria-hidden="true"
               />
               <input
@@ -98,7 +100,7 @@ export function BlogSection() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search posts..."
                 aria-label="Search blog posts"
-                className="h-10 w-full rounded-md border border-[#232730] bg-[#101216] pl-9 pr-3 text-sm text-[#F4F4F6] placeholder:text-[#7A8294] focus:border-[#F2B705] focus:outline-none"
+                className="h-10 w-full rounded-md border border-[#2A354D] bg-[#0F1624] pl-9 pr-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8] focus:border-[#FBBF24] focus:outline-none"
               />
             </div>
           )}
@@ -108,7 +110,7 @@ export function BlogSection() {
           <div
             role="tablist"
             aria-label="Filter posts by category"
-            className="mt-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#232730] bg-[#101216] p-1 w-fit max-w-full"
+            className="mt-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#2A354D] bg-[#0F1624] p-1 w-fit max-w-full"
           >
             {categories.map((cat) => {
               const isActive = category === cat;
@@ -119,10 +121,10 @@ export function BlogSection() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setCategory(cat)}
-                  className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] ${
+                  className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                     isActive
-                      ? 'bg-[#1C2029] text-[#F2B705]'
-                      : 'text-[#A1A7B4] hover:text-[#F4F4F6]'
+                      ? 'bg-[#22304A] text-[#FBBF24]'
+                      : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                   }`}
                 >
                   {cat}
@@ -133,8 +135,8 @@ export function BlogSection() {
         )}
 
         {filteredPosts.length === 0 ? (
-          <div className="mt-10 rounded-xl border border-[#232730] bg-[#101216] p-10 text-center">
-            <p className="text-sm text-[#A1A7B4]">
+          <div className="rich-card mt-10 rounded-xl p-10 text-center">
+            <p className="relative z-10 text-base text-[#CBD5E1]">
               No posts match your current search or filter.
             </p>
             <button
@@ -143,7 +145,7 @@ export function BlogSection() {
                 setQuery('');
                 setCategory('All');
               }}
-              className="mt-4 inline-flex min-h-[40px] items-center rounded-md border border-[#2D3340] px-4 py-2 text-xs font-medium text-[#F4F4F6] transition-colors hover:border-[#F2B705] hover:text-[#F2B705]"
+              className="relative z-10 mt-4 inline-flex min-h-[40px] items-center rounded-md border border-[#334361] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#FBBF24] hover:text-[#FBBF24]"
             >
               Reset filters
             </button>
@@ -163,13 +165,13 @@ export function BlogSection() {
                 tabIndex={0}
                 role="button"
                 aria-label={`Read post: ${post.title}`}
-                className={`group flex cursor-pointer flex-col justify-between rounded-xl border border-[#232730] bg-[#101216] transition-colors duration-150 hover:border-[#3A4150] hover:bg-[#14171D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] ${
+                className={`rich-card group flex cursor-pointer flex-col justify-between rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                   isSinglePost ? 'p-8 sm:p-10' : 'p-6'
                 }`}
               >
-                <div className={isSinglePost ? 'grid gap-6 md:grid-cols-12 md:items-start' : ''}>
+                <div className={`relative z-10 ${isSinglePost ? 'grid gap-6 md:grid-cols-12 md:items-start' : ''}`}>
                   <div className={isSinglePost ? 'md:col-span-4' : ''}>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#949BA9]">
+                    <div className="flex flex-wrap items-center gap-2 text-[13px] text-[#CBD5E1]">
                       {post.category && <span className="text-[#F2B705]">{post.category}</span>}
                       {post.category && <span aria-hidden="true">·</span>}
                       <span className="tabular-nums">{post.date}</span>
@@ -192,8 +194,8 @@ export function BlogSection() {
                     </h3>
 
                     <p
-                      className={`mt-3 leading-relaxed text-[#A1A7B4] ${
-                        isSinglePost ? 'max-w-2xl text-base' : 'text-sm'
+                      className={`mt-3 leading-relaxed text-[#CBD5E1] text-base ${
+                        isSinglePost ? 'max-w-2xl' : ''
                       }`}
                     >
                       {post.summary}
@@ -202,18 +204,18 @@ export function BlogSection() {
                 </div>
 
                 <div
-                  className={`mt-6 flex items-center justify-between border-t border-[#232730] pt-4 text-xs font-medium text-[#F4F4F6] ${
+                  className={`relative z-10 mt-6 flex items-center justify-between border-t border-[#2A354D] pt-4 text-sm font-medium text-[#F8FAFC] ${
                     isSinglePost ? 'md:pl-[calc(33.333%+0.5rem)]' : ''
                   }`}
                 >
-                  <span className="transition-colors group-hover:text-[#F2B705]">Read Post</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#949BA9] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2B705]" />
+                  <span className="transition-colors group-hover:text-[#FBBF24]">Read Post</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#CBD5E1] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FBBF24]" />
                 </div>
               </article>
             ))}
           </div>
         )}
-      </div>
+      </ScrollReveal>
 
       {/* Article Reader Modal */}
       {activePost && (

@@ -85,17 +85,17 @@ export function HeroStatisticalCanvas() {
   const meta = CURVE_META[mode];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl border border-[#232730] bg-[#101216] p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="rich-card flex h-full flex-col justify-between rounded-xl p-5 sm:p-6">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-medium text-[#949BA9]">Interactive Curve Study</p>
-          <h2 className="mt-1 font-display text-lg font-semibold text-[#F4F4F6]">{meta.title}</h2>
+          <p className="text-[13px] font-medium text-[#7DD3FC]">Interactive Curve Study</p>
+          <h2 className="mt-1 font-display text-lg font-semibold text-[#F8FAFC]">{meta.title}</h2>
         </div>
 
         <div
           role="tablist"
           aria-label="Statistical curve view"
-          className="flex flex-wrap items-center gap-1 rounded-lg border border-[#232730] bg-[#08090B] p-1"
+          className="flex flex-wrap items-center gap-1 rounded-lg border border-[#2A354D] bg-[#0F1624] p-1"
         >
           {(['normal', 'skewed', 'survival'] as CurveMode[]).map((item) => {
             const isActive = mode === item;
@@ -106,10 +106,10 @@ export function HeroStatisticalCanvas() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setMode(item)}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] ${
+                className={`rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                   isActive
-                    ? 'bg-[#16191F] text-[#F2B705]'
-                    : 'text-[#949BA9] hover:text-[#F4F4F6]'
+                    ? 'bg-[#22304A] text-[#FBBF24]'
+                    : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
               >
                 {CURVE_META[item].label}
@@ -119,7 +119,7 @@ export function HeroStatisticalCanvas() {
         </div>
       </div>
 
-      <div className="my-5 overflow-hidden rounded-lg border border-[#232730]/80 bg-[#08090B]">
+      <div className="relative z-10 my-5 overflow-hidden rounded-lg border border-[#2A354D] bg-[#0F1624]">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="block h-auto w-full"
@@ -128,8 +128,14 @@ export function HeroStatisticalCanvas() {
         >
           <defs>
             <linearGradient id="accentAreaFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#F2B705" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#F2B705" stopOpacity="0.01" />
+              <stop offset="0%" stopColor="#F97316" stopOpacity="0.32" />
+              <stop offset="55%" stopColor="#F59E0B" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.01" />
+            </linearGradient>
+            <linearGradient id="curveStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FDE68A" />
+              <stop offset="52%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#F97316" />
             </linearGradient>
           </defs>
 
@@ -142,7 +148,7 @@ export function HeroStatisticalCanvas() {
                 x2={width - padX}
                 y1={y}
                 y2={y}
-                stroke="#1A1E26"
+                stroke="#1E293B"
                 strokeWidth="1"
               />
             );
@@ -156,7 +162,7 @@ export function HeroStatisticalCanvas() {
                 x2={x}
                 y1={padY}
                 y2={height - padY}
-                stroke="#14171D"
+                stroke="#172033"
                 strokeWidth="1"
               />
             );
@@ -167,7 +173,7 @@ export function HeroStatisticalCanvas() {
             x2={width - padX}
             y1={active.baseY}
             y2={active.baseY}
-            stroke="#2E3440"
+            stroke="#3B4B6B"
             strokeWidth="1.25"
           />
           <line
@@ -175,7 +181,7 @@ export function HeroStatisticalCanvas() {
             x2={padX}
             y1={padY}
             y2={active.baseY}
-            stroke="#2E3440"
+            stroke="#3B4B6B"
             strokeWidth="1.25"
           />
 
@@ -183,8 +189,9 @@ export function HeroStatisticalCanvas() {
             <path
               d={normalRef.linePath}
               fill="none"
-              stroke="#343B48"
-              strokeWidth="1.2"
+              stroke="#7DD3FC"
+              strokeOpacity="0.55"
+              strokeWidth="1.3"
               strokeDasharray="4 4"
             />
           )}
@@ -192,8 +199,9 @@ export function HeroStatisticalCanvas() {
             <path
               d={skewedRef.linePath}
               fill="none"
-              stroke="#343B48"
-              strokeWidth="1.2"
+              stroke="#7DD3FC"
+              strokeOpacity="0.55"
+              strokeWidth="1.3"
               strokeDasharray="4 4"
             />
           )}
@@ -202,8 +210,8 @@ export function HeroStatisticalCanvas() {
           <path
             d={active.linePath}
             fill="none"
-            stroke="#F2B705"
-            strokeWidth="2.4"
+            stroke="url(#curveStrokeGrad)"
+            strokeWidth="2.8"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -298,9 +306,9 @@ export function HeroStatisticalCanvas() {
         </svg>
       </div>
 
-      <div className="space-y-1.5 border-t border-[#232730] pt-4">
-        <p className="font-mono text-xs text-[#F2B705] tabular-nums break-words">{meta.formula}</p>
-        <p className="text-xs leading-relaxed text-[#A1A7B4]">{meta.note}</p>
+      <div className="relative z-10 space-y-1.5 border-t border-[#2A354D] pt-4">
+        <p className="font-mono text-[13px] text-[#FBBF24] tabular-nums break-words">{meta.formula}</p>
+        <p className="text-sm leading-relaxed text-[#CBD5E1]">{meta.note}</p>
       </div>
     </div>
   );
@@ -316,33 +324,33 @@ export function ProjectVisual({ type }: { type: NonNullable<ProjectItem['visualT
       role="img"
       aria-label="Schematic Android interface layout representing the AIU Youth Fest mobile app"
     >
-      <rect width="640" height="200" fill="#0B0D11" />
+      <rect width="640" height="200" fill="#101726" />
       <g>
         {/* Left screen */}
-        <rect x="132" y="28" width="110" height="156" rx="14" fill="#11141B" stroke="#2D3340" strokeWidth="1.4" />
-        <rect x="148" y="46" width="52" height="8" rx="3" fill="#343B4A" />
-        <rect x="148" y="64" width="78" height="30" rx="6" fill="#181C25" stroke="#262C38" />
-        <rect x="148" y="102" width="78" height="30" rx="6" fill="#181C25" stroke="#262C38" />
-        <rect x="148" y="140" width="78" height="26" rx="6" fill="#181C25" stroke="#262C38" />
+        <rect x="132" y="28" width="110" height="156" rx="14" fill="#162033" stroke="#334361" strokeWidth="1.4" />
+        <rect x="148" y="46" width="52" height="8" rx="3" fill="#47597D" />
+        <rect x="148" y="64" width="78" height="30" rx="6" fill="#1D2940" stroke="#2F3F5E" />
+        <rect x="148" y="102" width="78" height="30" rx="6" fill="#1D2940" stroke="#2F3F5E" />
+        <rect x="148" y="140" width="78" height="26" rx="6" fill="#1D2940" stroke="#2F3F5E" />
 
         {/* Center primary screen */}
-        <rect x="260" y="16" width="120" height="172" rx="16" fill="#141820" stroke="#F2B705" strokeWidth="1.8" />
-        <rect x="298" y="26" width="44" height="4" rx="2" fill="#2D3340" />
-        <rect x="276" y="44" width="66" height="9" rx="3" fill="#F2B705" />
-        <rect x="276" y="60" width="48" height="6" rx="2" fill="#6F7889" />
-        <rect x="276" y="78" width="88" height="40" rx="6" fill="#1D1A10" stroke="#F2B705" strokeOpacity="0.45" />
-        <rect x="276" y="128" width="41" height="22" rx="5" fill="#1E232E" />
-        <rect x="323" y="128" width="41" height="22" rx="5" fill="#1E232E" />
-        <rect x="276" y="160" width="88" height="12" rx="4" fill="#252B37" />
+        <rect x="260" y="16" width="120" height="172" rx="16" fill="#19243A" stroke="#FBBF24" strokeWidth="1.8" />
+        <rect x="298" y="26" width="44" height="4" rx="2" fill="#47597D" />
+        <rect x="276" y="44" width="66" height="9" rx="3" fill="#F97316" />
+        <rect x="276" y="60" width="48" height="6" rx="2" fill="#7DD3FC" fillOpacity="0.65" />
+        <rect x="276" y="78" width="88" height="40" rx="6" fill="#2A2218" stroke="#FBBF24" strokeOpacity="0.55" />
+        <rect x="276" y="128" width="41" height="22" rx="5" fill="#22304A" />
+        <rect x="323" y="128" width="41" height="22" rx="5" fill="#22304A" />
+        <rect x="276" y="160" width="88" height="12" rx="4" fill="#2C3D5E" />
 
         {/* Right screen */}
-        <rect x="398" y="28" width="110" height="156" rx="14" fill="#11141B" stroke="#2D3340" strokeWidth="1.4" />
-        <rect x="414" y="46" width="78" height="58" rx="6" fill="#151922" stroke="#262C38" />
-        <circle cx="446" cy="74" r="7" fill="none" stroke="#F2B705" strokeWidth="1.6" />
-        <circle cx="446" cy="74" r="2" fill="#F2B705" />
-        <line x1="414" y1="122" x2="486" y2="122" stroke="#2A303D" strokeWidth="6" strokeLinecap="round" />
-        <line x1="414" y1="138" x2="468" y2="138" stroke="#232936" strokeWidth="6" strokeLinecap="round" />
-        <line x1="414" y1="154" x2="480" y2="154" stroke="#232936" strokeWidth="6" strokeLinecap="round" />
+        <rect x="398" y="28" width="110" height="156" rx="14" fill="#162033" stroke="#334361" strokeWidth="1.4" />
+        <rect x="414" y="46" width="78" height="58" rx="6" fill="#1B273D" stroke="#2F3F5E" />
+        <circle cx="446" cy="74" r="7" fill="none" stroke="#7DD3FC" strokeWidth="1.6" />
+        <circle cx="446" cy="74" r="2.2" fill="#FBBF24" />
+        <line x1="414" y1="122" x2="486" y2="122" stroke="#3B4D70" strokeWidth="6" strokeLinecap="round" />
+        <line x1="414" y1="138" x2="468" y2="138" stroke="#2E3D59" strokeWidth="6" strokeLinecap="round" />
+        <line x1="414" y1="154" x2="480" y2="154" stroke="#2E3D59" strokeWidth="6" strokeLinecap="round" />
       </g>
     </svg>
   );

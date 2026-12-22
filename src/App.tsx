@@ -15,13 +15,13 @@ import { HAS_RESUME_PDF, PROFILE } from './data/portfolioData';
 
 export default function App() {
   return (
-    <div className="relative min-h-screen bg-[#08090B] text-[#F4F4F6]">
+    <div className="relative min-h-screen bg-[#0D111A] text-[#F1F5F9]">
       <TimeRingsBackground />
       <DragonEmberBurst />
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#F2B705] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#08090B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#FBBF24] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#0B0F17]"
       >
         Skip to main content
       </a>
@@ -37,9 +37,9 @@ export default function App() {
         <ContactSection />
       </main>
 
-      <footer className="relative z-10 overflow-hidden border-t border-[#232730] bg-[#08090B] py-8">
+      <footer className="relative z-10 overflow-hidden border-t border-[#2A354D] bg-[#121826] py-9">
         <FooterSnow />
-        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs text-[#949BA9] sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-sm text-[#CBD5E1] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.affiliation}
           </p>
@@ -48,7 +48,7 @@ export default function App() {
               href={PROFILE.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] rounded-sm"
+              className="transition-colors hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] rounded-sm"
             >
               GitHub
             </a>
@@ -56,7 +56,7 @@ export default function App() {
               href={PROFILE.links.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] rounded-sm"
+              className="transition-colors hover:text-[#7DD3FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7DD3FC] rounded-sm"
             >
               LinkedIn
             </a>
@@ -64,17 +64,17 @@ export default function App() {
               <a
                 href={PROFILE.links.resumePdf}
                 download="Sumit_Kumar_Resume.pdf"
-                className="transition-colors hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] rounded-sm"
+                className="transition-colors hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] rounded-sm"
               >
                 Download Resume
               </a>
             )}
             <a
               href="#top"
-              className="inline-flex items-center gap-1 transition-colors hover:text-[#F2B705] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] rounded-sm"
+              className="inline-flex items-center gap-1 transition-colors hover:text-[#FBBF24] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] rounded-sm"
             >
               Back to top
-              <ArrowUp className="h-3.5 w-3.5" />
+              <ArrowUp className="h-4 w-4" />
             </a>
           </div>
         </div>

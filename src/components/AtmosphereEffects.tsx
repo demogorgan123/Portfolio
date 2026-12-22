@@ -39,16 +39,16 @@ export function HeroEmbers() {
       hue: string;
     }
 
-    const hues = ['#F2B705', '#FFD166', '#E58A1E', '#F59E0B'];
+    const hues = ['#FBBF24', '#F59E0B', '#F97316', '#EA580C', '#FDE68A', '#FB923C'];
     let embers: Ember[] = [];
 
     const createEmber = (randomY: boolean): Ember => ({
       x: Math.random() * width,
-      y: randomY ? Math.random() * height : height + 8 + Math.random() * 24,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: -(0.28 + Math.random() * 0.52),
-      size: 1 + Math.random() * 1.6,
-      alpha: 0.22 + Math.random() * 0.45,
+      y: randomY ? Math.random() * height : height + 10 + Math.random() * 28,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: -(0.35 + Math.random() * 0.65),
+      size: 1.3 + Math.random() * 1.9,
+      alpha: 0.42 + Math.random() * 0.44,
       phase: Math.random() * Math.PI * 2,
       hue: hues[Math.floor(Math.random() * hues.length)],
     });
@@ -62,7 +62,7 @@ export function HeroEmbers() {
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = width < 768 ? 11 : 26;
+      const targetCount = width < 768 ? 15 : 40;
       if (embers.length !== targetCount) {
         embers = Array.from({ length: targetCount }, () => createEmber(true));
       }
@@ -80,23 +80,23 @@ export function HeroEmbers() {
 
       for (let i = 0; i < embers.length; i++) {
         const e = embers[i];
-        e.x += e.vx + Math.sin(t * 1.2 + e.phase) * 0.22;
+        e.x += e.vx + Math.sin(t * 1.25 + e.phase) * 0.28;
         e.y += e.vy;
 
-        if (e.y < -12 || e.x < -16 || e.x > width + 16) {
+        if (e.y < -14 || e.x < -18 || e.x > width + 18) {
           embers[i] = createEmber(false);
           continue;
         }
 
-        const heightFade = Math.min(1, e.y / (height * 0.35)) * Math.min(1, (height - e.y + 20) / 80);
-        const flicker = 0.78 + 0.22 * Math.sin(t * 3.4 + e.phase);
+        const heightFade = Math.min(1, e.y / (height * 0.28)) * Math.min(1, (height - e.y + 24) / 70);
+        const flicker = 0.78 + 0.22 * Math.sin(t * 3.6 + e.phase);
         const a = Math.max(0, e.alpha * heightFade * flicker);
 
         ctx.save();
-        ctx.globalAlpha = a * 0.4;
+        ctx.globalAlpha = a * 0.45;
         ctx.fillStyle = e.hue;
         ctx.beginPath();
-        ctx.arc(e.x, e.y, e.size * 2.8, 0, Math.PI * 2);
+        ctx.arc(e.x, e.y, e.size * 3.2, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = a;
@@ -198,24 +198,124 @@ export function SectionHeadingRule() {
     >
       {/* Original minimalist geometric glyph marks */}
       <svg
-        width="38"
+        width="40"
         height="10"
-        viewBox="0 0 38 10"
+        viewBox="0 0 40 10"
         fill="none"
         className="shrink-0 rune-marks"
       >
-        <path d="M5 1 L9 5 L5 9 L1 5 Z" stroke="#F2B705" strokeWidth="1" />
-        <path d="M14 2 L19 5 L14 8" stroke="#F2B705" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="24" y1="1.5" x2="24" y2="8.5" stroke="#F2B705" strokeWidth="1" strokeLinecap="round" />
-        <path d="M29 5 L32 2 L35 5 L32 8 Z" stroke="#F2B705" strokeWidth="0.9" fill="#F2B705" fillOpacity="0.25" />
+        <path d="M5 1 L9 5 L5 9 L1 5 Z" stroke="#FBBF24" strokeWidth="1.1" />
+        <path d="M14 2 L19 5 L14 8" stroke="#F97316" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="24" y1="1.5" x2="24" y2="8.5" stroke="#7DD3FC" strokeWidth="1.1" strokeLinecap="round" />
+        <path d="M29 5 L32 2 L35 5 L32 8 Z" stroke="#FBBF24" strokeWidth="1" fill="#F59E0B" fillOpacity="0.32" />
       </svg>
-      <span className="rune-line h-px flex-1 origin-left bg-gradient-to-r from-[#F2B705]/90 via-[#F2B705]/45 to-transparent" />
+      <span className="rune-line h-[1.5px] flex-1 origin-left bg-gradient-to-r from-[#FBBF24] via-[#F97316]/65 to-[#7DD3FC]/20" />
     </div>
   );
 }
 
 /**
- * 4. Faint slowly turning concentric time-rings backdrop.
+ * Hero-scoped concentric rings — clearly visible behind the hero artwork,
+ * pausing automatically when scrolled off-screen or when the tab is hidden.
+ */
+export function HeroTimeRings() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || prefersReducedMotion()) return;
+
+    let inView = true;
+    let tabActive = !document.hidden;
+    const sync = () => setPaused(!(inView && tabActive));
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        sync();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(el);
+
+    const onVisibility = () => {
+      tabActive = !document.hidden;
+      sync();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="print-hide pointer-events-none absolute inset-0 z-0 flex items-center justify-end overflow-hidden"
+    >
+      <svg
+        viewBox="0 0 900 900"
+        className="h-[740px] w-[740px] translate-x-[18%] opacity-[0.22] sm:h-[860px] sm:w-[860px]"
+        fill="none"
+      >
+        <g
+          className={`time-ring-outer ${paused ? 'is-paused' : ''}`}
+          style={{ transformOrigin: '450px 450px' }}
+        >
+          <circle cx="450" cy="450" r="415" stroke="#FBBF24" strokeWidth="1.2" strokeDasharray="4 14" />
+          <circle cx="450" cy="450" r="378" stroke="#7DD3FC" strokeWidth="0.9" strokeOpacity="0.65" />
+          {Array.from({ length: 24 }).map((_, i) => {
+            const angle = (i * Math.PI * 2) / 24;
+            const r1 = i % 3 === 0 ? 364 : 372;
+            const r2 = 386;
+            return (
+              <line
+                key={i}
+                x1={450 + Math.cos(angle) * r1}
+                y1={450 + Math.sin(angle) * r1}
+                x2={450 + Math.cos(angle) * r2}
+                y2={450 + Math.sin(angle) * r2}
+                stroke={i % 6 === 0 ? '#F97316' : i % 3 === 0 ? '#FBBF24' : '#7DD3FC'}
+                strokeWidth={i % 6 === 0 ? '1.6' : '0.8'}
+                strokeOpacity={i % 3 === 0 ? '0.9' : '0.55'}
+              />
+            );
+          })}
+        </g>
+
+        <g
+          className={`time-ring-mid ${paused ? 'is-paused' : ''}`}
+          style={{ transformOrigin: '450px 450px' }}
+        >
+          <circle
+            cx="450"
+            cy="450"
+            r="298"
+            stroke="#F97316"
+            strokeWidth="1.1"
+            strokeDasharray="86 24 18 24"
+          />
+          <circle cx="450" cy="450" r="260" stroke="#FBBF24" strokeWidth="0.7" strokeDasharray="2 10" />
+        </g>
+
+        <g
+          className={`time-ring-inner ${paused ? 'is-paused' : ''}`}
+          style={{ transformOrigin: '450px 450px' }}
+        >
+          <circle cx="450" cy="450" r="185" stroke="#7DD3FC" strokeWidth="0.9" strokeDasharray="48 48" strokeOpacity="0.8" />
+          <circle cx="450" cy="450" r="142" stroke="#FBBF24" strokeWidth="0.8" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * 4. Subtle slowly turning concentric time-rings backdrop behind body sections.
  * Pauses automatically when tab is hidden or reduced motion is preferred.
  */
 export function TimeRingsBackground() {
@@ -234,7 +334,7 @@ export function TimeRingsBackground() {
     >
       <svg
         viewBox="0 0 1200 1200"
-        className="h-[118vmax] w-[118vmax] max-w-[1400px] max-h-[1400px] opacity-[0.065]"
+        className="h-[118vmax] w-[118vmax] max-w-[1400px] max-h-[1400px] opacity-[0.045]"
         fill="none"
       >
         {/* Outer slowly rotating ring */}
@@ -242,8 +342,8 @@ export function TimeRingsBackground() {
           className={`time-ring-outer ${paused ? 'is-paused' : ''}`}
           style={{ transformOrigin: '600px 600px' }}
         >
-          <circle cx="600" cy="600" r="540" stroke="#F2B705" strokeWidth="0.9" strokeDasharray="3 14" />
-          <circle cx="600" cy="600" r="496" stroke="#A1A7B4" strokeWidth="0.7" />
+          <circle cx="600" cy="600" r="540" stroke="#F59E0B" strokeWidth="0.9" strokeDasharray="3 14" />
+          <circle cx="600" cy="600" r="496" stroke="#7DD3FC" strokeWidth="0.6" />
           {Array.from({ length: 24 }).map((_, i) => {
             const angle = (i * Math.PI * 2) / 24;
             const r1 = i % 3 === 0 ? 482 : 490;
@@ -255,7 +355,7 @@ export function TimeRingsBackground() {
                 y1={600 + Math.sin(angle) * r1}
                 x2={600 + Math.cos(angle) * r2}
                 y2={600 + Math.sin(angle) * r2}
-                stroke={i % 6 === 0 ? '#F2B705' : '#A1A7B4'}
+                stroke={i % 6 === 0 ? '#F97316' : '#CBD5E1'}
                 strokeWidth={i % 6 === 0 ? '1.2' : '0.6'}
               />
             );
@@ -271,11 +371,11 @@ export function TimeRingsBackground() {
             cx="600"
             cy="600"
             r="390"
-            stroke="#F2B705"
+            stroke="#FBBF24"
             strokeWidth="0.8"
             strokeDasharray="90 28 16 28"
           />
-          <circle cx="600" cy="600" r="340" stroke="#A1A7B4" strokeWidth="0.5" strokeDasharray="2 10" />
+          <circle cx="600" cy="600" r="340" stroke="#7DD3FC" strokeWidth="0.5" strokeDasharray="2 10" />
         </g>
 
         {/* Inner slow ring */}
@@ -283,11 +383,135 @@ export function TimeRingsBackground() {
           className={`time-ring-inner ${paused ? 'is-paused' : ''}`}
           style={{ transformOrigin: '600px 600px' }}
         >
-          <circle cx="600" cy="600" r="240" stroke="#F2B705" strokeWidth="0.7" strokeDasharray="48 64" />
-          <circle cx="600" cy="600" r="185" stroke="#A1A7B4" strokeWidth="0.5" />
+          <circle cx="600" cy="600" r="240" stroke="#F59E0B" strokeWidth="0.7" strokeDasharray="48 64" />
+          <circle cx="600" cy="600" r="185" stroke="#CBD5E1" strokeWidth="0.5" />
         </g>
       </svg>
     </div>
+  );
+}
+
+/**
+ * Scroll-reveal fade and slide wrapper. Runs once per section and respects reduced motion.
+ */
+interface ScrollRevealProps {
+  children: ReactNode;
+  className?: string;
+  delayMs?: number;
+}
+
+export function ScrollReveal({ children, className = '', delayMs = 0 }: ScrollRevealProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (prefersReducedMotion()) {
+      setVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      className={`scroll-reveal ${visible ? 'is-visible' : ''} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
+/**
+ * One-time numeric count-up animation triggered on scroll. Respects prefers-reduced-motion.
+ */
+interface CountUpNumberProps {
+  target: number;
+  decimals?: number;
+  suffix?: string;
+  durationMs?: number;
+  className?: string;
+}
+
+export function CountUpNumber({
+  target,
+  decimals = 1,
+  suffix = '',
+  durationMs = 1150,
+  className = '',
+}: CountUpNumberProps) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const [displayValue, setDisplayValue] = useState(() =>
+    prefersReducedMotion() ? target : 0
+  );
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (prefersReducedMotion()) {
+      setDisplayValue(target);
+      return;
+    }
+
+    let rafId: number | null = null;
+    const startAnimation = () => {
+      if (startedRef.current) return;
+      startedRef.current = true;
+      const start = performance.now();
+
+      const step = (now: number) => {
+        const progress = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplayValue(target * eased);
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(step);
+        } else {
+          setDisplayValue(target);
+        }
+      };
+
+      rafId = window.requestAnimationFrame(step);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          startAnimation();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [target, durationMs]);
+
+  return (
+    <span ref={ref} className={`tabular-nums ${className}`}>
+      {displayValue.toFixed(decimals)}
+      {suffix}
+    </span>
   );
 }
 
@@ -598,7 +822,7 @@ export function OpenBookCandle() {
   const isBright = revealed || hovered;
 
   return (
-    <div className="mt-8 border-t border-[#232730] pt-6">
+    <div className="mt-8 border-t border-[#2A354D] pt-6">
       <button
         type="button"
         onClick={() => setRevealed((prev) => !prev)}
@@ -607,7 +831,7 @@ export function OpenBookCandle() {
         onFocus={() => setHovered(true)}
         onBlur={() => setHovered(false)}
         aria-expanded={isBright}
-        className="group flex w-full max-w-xl flex-col items-start gap-3 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0D10]"
+        className="group flex w-full max-w-xl flex-col items-start gap-3 text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] focus-visible:ring-offset-4 focus-visible:ring-offset-[#121826]"
       >
         <div className="relative flex items-center gap-4">
           <svg
@@ -622,15 +846,15 @@ export function OpenBookCandle() {
               <radialGradient id="candleAura" cx="50%" cy="50%" r="50%">
                 <stop
                   offset="0%"
-                  stopColor="#F2B705"
-                  stopOpacity={isBright ? '0.46' : '0.18'}
+                  stopColor="#FBBF24"
+                  stopOpacity={isBright ? '0.58' : '0.26'}
                 />
                 <stop
                   offset="55%"
-                  stopColor="#F2B705"
-                  stopOpacity={isBright ? '0.14' : '0.04'}
+                  stopColor="#F97316"
+                  stopOpacity={isBright ? '0.22' : '0.07'}
                 />
-                <stop offset="100%" stopColor="#F2B705" stopOpacity="0" />
+                <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -638,7 +862,7 @@ export function OpenBookCandle() {
             <circle
               cx="84"
               cy="17"
-              r={isBright ? '25' : '16'}
+              r={isBright ? '27' : '18'}
               fill="url(#candleAura)"
               className="candle-reveal transition-opacity duration-300"
             />
@@ -646,24 +870,24 @@ export function OpenBookCandle() {
             {/* Minimal line-art open book */}
             <path
               d="M6 15 C16 12, 26 12, 34 17 L34 39 C26 35, 16 35, 6 38 Z"
-              stroke={isBright ? '#D9C27B' : '#949BA9'}
-              strokeWidth="1.25"
+              stroke={isBright ? '#FDE68A' : '#CBD5E1'}
+              strokeWidth="1.35"
               strokeLinejoin="round"
               className="candle-reveal transition-colors duration-300"
             />
             <path
               d="M62 15 C52 12, 42 12, 34 17 L34 39 C42 35, 52 35, 62 38 Z"
-              stroke={isBright ? '#D9C27B' : '#949BA9'}
-              strokeWidth="1.25"
+              stroke={isBright ? '#FDE68A' : '#CBD5E1'}
+              strokeWidth="1.35"
               strokeLinejoin="round"
               className="candle-reveal transition-colors duration-300"
             />
             {/* Delicate page line marks */}
             <g
-              stroke={isBright ? '#F2B705' : '#586070'}
-              strokeWidth="0.9"
+              stroke={isBright ? '#FBBF24' : '#7DD3FC'}
+              strokeWidth="0.95"
               strokeLinecap="round"
-              strokeOpacity={isBright ? '0.65' : '0.7'}
+              strokeOpacity={isBright ? '0.8' : '0.5'}
             >
               <line x1="12" y1="22" x2="28" y2="21.5" />
               <line x1="12" y1="27" x2="26" y2="26.5" />
@@ -674,32 +898,32 @@ export function OpenBookCandle() {
             </g>
 
             {/* Candle holder base & taper */}
-            <line x1="77" y1="39" x2="91" y2="39" stroke="#949BA9" strokeWidth="1.2" strokeLinecap="round" />
-            <rect x="81" y="25" width="6" height="14" rx="1" stroke="#A1A7B4" strokeWidth="1.2" />
+            <line x1="77" y1="39" x2="91" y2="39" stroke="#CBD5E1" strokeWidth="1.3" strokeLinecap="round" />
+            <rect x="81" y="25" width="6" height="14" rx="1" stroke="#CBD5E1" strokeWidth="1.25" />
             {/* Wick */}
-            <line x1="84" y1="25" x2="84" y2="22" stroke="#D0D5DE" strokeWidth="1" strokeLinecap="round" />
+            <line x1="84" y1="25" x2="84" y2="22" stroke="#E2E8F0" strokeWidth="1" strokeLinecap="round" />
             {/* Flickering flame */}
             <g className="candle-flame">
               <path
                 d="M84 10 C87.2 15, 87.8 19.5, 84 22 C80.2 19.5, 80.8 15, 84 10 Z"
-                fill={isBright ? '#FFD166' : '#F2B705'}
-                fillOpacity={isBright ? '0.96' : '0.8'}
+                fill={isBright ? '#FDE68A' : '#F97316'}
+                fillOpacity={isBright ? '0.98' : '0.88'}
               />
               <path
                 d="M84 14.5 C85.4 17, 85.5 19.3, 84 20.6 C82.5 19.3, 82.6 17, 84 14.5 Z"
-                fill="#FFF4CC"
-                fillOpacity={isBright ? '0.95' : '0.65'}
+                fill="#FFFBEB"
+                fillOpacity={isBright ? '0.98' : '0.78'}
               />
             </g>
           </svg>
         </div>
 
         <div className="space-y-1.5">
-          <p className="text-sm italic leading-relaxed text-[#D0D5DE]">
+          <p className="text-base italic leading-relaxed text-[#E2E8F0]">
             &ldquo;I&apos;d rather sharpen the question than the sword.&rdquo;
           </p>
           <p
-            className={`candle-reveal text-xs font-medium text-[#F2B705] transition-[opacity,transform] duration-300 ${
+            className={`candle-reveal text-sm font-medium text-[#FBBF24] transition-[opacity,transform] duration-300 ${
               isBright ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'
             }`}
           >

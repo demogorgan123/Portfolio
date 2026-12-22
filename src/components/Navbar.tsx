@@ -25,23 +25,23 @@ export function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#232730] bg-[#08090B]/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#2A354D] bg-[#0D111A]/88 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
-          className="name-molten-sweep font-display text-lg font-semibold tracking-tight whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
+          className="name-molten-sweep font-display text-xl font-bold tracking-tight whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
         >
           {PROFILE.name}
         </a>
 
-        {/* Zone 2: 5 concise single-line nav links */}
+        {/* Zone 2: Concise single-line nav links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#A1A7B4] transition-colors duration-150 hover:text-[#F4F4F6] whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
+              className="text-[15px] font-medium text-[#CBD5E1] transition-colors duration-150 hover:text-[#FBBF24] whitespace-nowrap shrink-0 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
             >
               {link.label}
             </a>
@@ -54,14 +54,14 @@ export function Navbar() {
             <a
               href={PROFILE.links.resumePdf}
               download="Sumit_Kumar_Resume.pdf"
-              className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#F2B705] px-4 py-2 text-xs font-semibold text-[#08090B] transition-colors duration-150 hover:bg-[#FFD042] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090B]"
+              className="btn-ember-gradient hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D111A]"
             >
               Download Resume
             </a>
           ) : (
             <a
               href="#contact"
-              className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#F2B705] px-4 py-2 text-xs font-semibold text-[#08090B] transition-colors duration-150 hover:bg-[#FFD042] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] focus-visible:ring-offset-2 focus-visible:ring-offset-[#08090B]"
+              className="btn-ember-gradient hidden sm:inline-flex items-center justify-center rounded-md px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0D111A]"
             >
               Contact Me
             </a>
@@ -72,7 +72,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#232730] text-[#F4F4F6] transition-colors hover:bg-[#16191F] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#2A354D] text-[#F1F5F9] transition-colors hover:bg-[#182032] md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -83,7 +83,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-[#232730] bg-[#101216] px-4 py-4 sm:px-6 md:hidden"
+          className="border-t border-[#2A354D] bg-[#121826] px-4 py-4 sm:px-6 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
@@ -91,7 +91,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex h-11 items-center rounded-md px-2 text-sm font-medium text-[#A1A7B4] transition-colors hover:bg-[#16191F] hover:text-[#F4F4F6] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
+                className="flex h-11 items-center rounded-md px-2 text-base font-medium text-[#CBD5E1] transition-colors hover:bg-[#182032] hover:text-[#F8FAFC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
               >
                 {link.label}
               </a>
@@ -101,7 +101,7 @@ export function Navbar() {
                 href={PROFILE.links.resumePdf}
                 download="Sumit_Kumar_Resume.pdf"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex h-11 items-center justify-center rounded-md bg-[#F2B705] px-4 text-sm font-semibold text-[#08090B] transition-colors hover:bg-[#FFD042]"
+                className="btn-ember-gradient mt-2 inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-semibold"
               >
                 Download Resume
               </a>
@@ -109,7 +109,7 @@ export function Navbar() {
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex h-11 items-center justify-center rounded-md bg-[#F2B705] px-4 text-sm font-semibold text-[#08090B] transition-colors hover:bg-[#FFD042]"
+                className="btn-ember-gradient mt-2 inline-flex h-11 items-center justify-center rounded-md px-4 text-sm font-semibold"
               >
                 Contact Me
               </a>

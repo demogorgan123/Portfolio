@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Award, Download, GraduationCap } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -8,11 +8,16 @@ import {
   PROFILE,
   type SgpaPoint,
 } from '../data/portfolioData';
-import { SectionHeadingRule } from './AtmosphereEffects';
+import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
+  const containerRef = useRef<HTMLElement | null>(null);
+  const pathRef = useRef<SVGPathElement | null>(null);
+  const [pathLength, setPathLength] = useState<number>(0);
+  const [drawn, setDrawn] = useState(false);
+
   const width = 460;
-  const height = 196;
+  const height = 200;
   const padLeft = 36;
   const padRight = 24;
   const padTop = 22;
@@ -45,123 +50,178 @@ function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
     .map((d) => `${d.semester} ${d.value.toFixed(2)}`)
     .join(', ')}. Cumulative CGPA is ${cgpa.toFixed(2)}.`;
 
+  useEffect(() => {
+    const pathEl = pathRef.current;
+    const containerEl = containerRef.current;
+    if (!pathEl || !containerEl) return;
+
+    const totalLen = pathEl.getTotalLength();
+    setPathLength(totalLen);
+
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      setDrawn(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setDrawn(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(containerEl);
+    return () => observer.disconnect();
+  }, [linePath]);
+
   return (
-    <figure className="mt-4 rounded-lg border border-[#232730] bg-[#101216] p-4">
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <figcaption className="text-xs font-medium text-[#F4F4F6]">
+    <figure
+      ref={containerRef}
+      className="rich-card mt-5 rounded-xl p-4 sm:p-5"
+    >
+      <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-2">
+        <figcaption className="text-sm font-semibold text-[#F8FAFC]">
           Semester-wise SGPA
         </figcaption>
-        <span className="font-mono text-[11px] text-[#949BA9] tabular-nums">
+        <span className="font-mono text-[13px] text-[#7DD3FC] tabular-nums">
           Dashed line: CGPA {cgpa.toFixed(2)}
         </span>
       </div>
 
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="block h-auto max-h-[200px] w-full"
-        role="img"
-        aria-label={srSummary}
-      >
-        <title>Semester-wise SGPA line chart</title>
-        <desc>{srSummary}</desc>
+      <div className="relative z-10 rounded-lg border border-[#2A354D] bg-[#0F1624] p-1">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="block h-auto max-h-[200px] w-full"
+          role="img"
+          aria-label={srSummary}
+        >
+          <defs>
+            <linearGradient id="sgpaStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FDE68A" />
+              <stop offset="55%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#F97316" />
+            </linearGradient>
+          </defs>
 
-        {/* Horizontal gridlines & y-axis labels (0–10) */}
-        {ticks.map((tick) => {
-          const y = yFor(tick);
-          return (
-            <g key={tick}>
-              <line
-                x1={padLeft}
-                x2={width - padRight}
-                y1={y}
-                y2={y}
-                stroke={tick === 0 ? '#323846' : '#1D222B'}
-                strokeWidth="1"
-              />
-              <text
-                x={padLeft - 8}
-                y={y + 3.5}
-                textAnchor="end"
-                fill="#949BA9"
-                fontSize="10.5"
-                fontFamily="IBM Plex Mono, monospace"
-              >
-                {tick}
-              </text>
-            </g>
-          );
-        })}
+          <title>Semester-wise SGPA line chart</title>
+          <desc>{srSummary}</desc>
 
-        {/* Y-axis spine */}
-        <line
-          x1={padLeft}
-          x2={padLeft}
-          y1={padTop}
-          y2={padTop + plotH}
-          stroke="#323846"
-          strokeWidth="1"
-        />
+          {/* Horizontal gridlines & y-axis labels (0–10) */}
+          {ticks.map((tick) => {
+            const y = yFor(tick);
+            return (
+              <g key={tick}>
+                <line
+                  x1={padLeft}
+                  x2={width - padRight}
+                  y1={y}
+                  y2={y}
+                  stroke={tick === 0 ? '#3B4B6B' : '#1E293B'}
+                  strokeWidth="1"
+                />
+                <text
+                  x={padLeft - 8}
+                  y={y + 3.5}
+                  textAnchor="end"
+                  fill="#CBD5E1"
+                  fontSize="11"
+                  fontFamily="IBM Plex Mono, monospace"
+                >
+                  {tick}
+                </text>
+              </g>
+            );
+          })}
 
-        {/* Dashed horizontal CGPA reference line */}
-        <line
-          x1={padLeft}
-          x2={width - padRight}
-          y1={cgpaY}
-          y2={cgpaY}
-          stroke="#A1A7B4"
-          strokeWidth="1.2"
-          strokeDasharray="4 4"
-          strokeOpacity="0.85"
-        />
+          {/* Y-axis spine */}
+          <line
+            x1={padLeft}
+            x2={padLeft}
+            y1={padTop}
+            y2={padTop + plotH}
+            stroke="#3B4B6B"
+            strokeWidth="1"
+          />
 
-        {/* SGPA connecting line */}
-        <path
-          d={linePath}
-          fill="none"
-          stroke="#F2B705"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+          {/* Dashed horizontal CGPA reference line */}
+          <line
+            x1={padLeft}
+            x2={width - padRight}
+            y1={cgpaY}
+            y2={cgpaY}
+            stroke="#7DD3FC"
+            strokeWidth="1.25"
+            strokeDasharray="4 4"
+            strokeOpacity="0.85"
+          />
 
-        {/* Data points & clean non-overlapping value labels */}
-        {points.map((p) => {
-          const placeAbove = p.value >= cgpa + 0.15;
-          const labelY = placeAbove ? p.y - 10 : p.y + 18;
-          return (
-            <g key={p.semester}>
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r="4.5"
-                fill="#08090B"
-                stroke="#F2B705"
-                strokeWidth="2"
-              />
-              <text
-                x={p.x}
-                y={labelY}
-                textAnchor="middle"
-                fill="#F4F4F6"
-                fontSize="11"
-                fontFamily="IBM Plex Mono, monospace"
-              >
-                {p.value.toFixed(2)}
-              </text>
-              <text
-                x={p.x}
-                y={padTop + plotH + 20}
-                textAnchor="middle"
-                fill="#949BA9"
-                fontSize="11"
-                fontFamily="Plus Jakarta Sans, sans-serif"
-              >
-                {p.semester}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
+          {/* Self-drawing SGPA connecting line */}
+          <path
+            ref={pathRef}
+            d={linePath}
+            fill="none"
+            stroke="url(#sgpaStrokeGrad)"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="sgpa-line-path"
+            style={
+              pathLength > 0
+                ? {
+                    strokeDasharray: pathLength,
+                    strokeDashoffset: drawn ? 0 : pathLength,
+                  }
+                : undefined
+            }
+          />
+
+          {/* Data points & clean non-overlapping value labels */}
+          {points.map((p) => {
+            const placeAbove = p.value >= cgpa + 0.15;
+            const labelY = placeAbove ? p.y - 10 : p.y + 18;
+            return (
+              <g key={p.semester}>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r="4.8"
+                  fill="#0F1624"
+                  stroke="#FBBF24"
+                  strokeWidth="2.2"
+                />
+                <text
+                  x={p.x}
+                  y={labelY}
+                  textAnchor="middle"
+                  fill="#F8FAFC"
+                  fontSize="11.5"
+                  fontWeight="600"
+                  fontFamily="IBM Plex Mono, monospace"
+                >
+                  {p.value.toFixed(2)}
+                </text>
+                <text
+                  x={p.x}
+                  y={padTop + plotH + 20}
+                  textAnchor="middle"
+                  fill="#CBD5E1"
+                  fontSize="11.5"
+                  fontFamily="Plus Jakarta Sans, sans-serif"
+                >
+                  {p.semester}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
       <p className="sr-only">{srSummary}</p>
     </figure>
   );
@@ -177,24 +237,26 @@ export function ResumeSection() {
   const showCert = tab === 'all' || tab === 'certifications';
 
   return (
-    <section id="resume" className="border-b border-[#232730] py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="resume" className="relative border-b border-[#2A354D] bg-[#0D111A]/90 py-20 lg:py-24">
+      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-xs font-medium text-[#F2B705]">04. Resume</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F4F4F6] sm:text-4xl">
+          <div className="heading-ambient-glow">
+            <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">04. Resume</p>
+            <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Experience, Education &amp; Certifications
             </h2>
-            <SectionHeadingRule />
+            <div className="relative z-10">
+              <SectionHeadingRule />
+            </div>
           </div>
 
           {HAS_RESUME_PDF && (
             <a
               href={PROFILE.links.resumePdf}
               download="Sumit_Kumar_Resume.pdf"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#F2B705] px-4 py-2.5 text-xs font-semibold text-[#08090B] transition-colors hover:bg-[#FFD042] whitespace-nowrap shrink-0 self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705]"
+              className="btn-ember-gradient inline-flex min-h-[44px] items-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0 self-start md:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-4 w-4" />
               Download Resume
             </a>
           )}
@@ -203,7 +265,7 @@ export function ResumeSection() {
         <div
           role="tablist"
           aria-label="Filter resume sections"
-          className="mt-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#232730] bg-[#101216] p-1 w-fit max-w-full"
+          className="mt-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#2A354D] bg-[#121826] p-1 w-fit max-w-full"
         >
           {(
             [
@@ -221,10 +283,10 @@ export function ResumeSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setTab(item.id)}
-                className={`min-h-[36px] rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2B705] ${
+                className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
                   isActive
-                    ? 'bg-[#1C2029] text-[#F2B705]'
-                    : 'text-[#A1A7B4] hover:text-[#F4F4F6]'
+                    ? 'bg-[#22304A] text-[#FBBF24]'
+                    : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
                 }`}
               >
                 {item.label}
@@ -236,25 +298,25 @@ export function ResumeSection() {
         <div className="mt-10 space-y-12">
           {showExp && (
             <div>
-              <h3 className="border-b border-[#232730] pb-3 font-display text-lg font-semibold text-[#F4F4F6]">
+              <h3 className="border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
                 Experience
               </h3>
-              <div className="divide-y divide-[#232730]">
+              <div className="mt-6 space-y-5">
                 {EXPERIENCE.map((exp) => (
-                  <article key={exp.id} className="grid gap-4 py-7 md:grid-cols-12 md:gap-6">
-                    <div className="md:col-span-4">
-                      <p className="font-mono text-xs text-[#F2B705] tabular-nums">
+                  <article key={exp.id} className="rich-card grid gap-4 rounded-xl p-6 md:grid-cols-12 md:gap-6">
+                    <div className="relative z-10 md:col-span-4">
+                      <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
                         {exp.period}
                       </p>
                     </div>
-                    <div className="md:col-span-8">
-                      <h4 className="font-display text-xl font-semibold text-[#F4F4F6]">
+                    <div className="relative z-10 md:col-span-8">
+                      <h4 className="font-display text-xl font-semibold text-[#F8FAFC]">
                         {exp.role}
                       </h4>
-                      <p className="mt-1 text-sm font-medium text-[#A1A7B4]">
+                      <p className="mt-1 text-base font-medium text-[#7DD3FC]">
                         {exp.organization}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-[#D0D5DE]">
+                      <p className="mt-3 text-base leading-relaxed text-[#E2E8F0]">
                         {exp.detail}
                       </p>
                     </div>
@@ -271,23 +333,23 @@ export function ResumeSection() {
               }`}
             >
               {showEdu && (
-                <div className={showEdu && showCert ? 'lg:col-span-6' : ''}>
-                  <h3 className="flex items-center gap-2 border-b border-[#232730] pb-3 font-display text-lg font-semibold text-[#F4F4F6]">
-                    <GraduationCap className="h-4 w-4 text-[#F2B705]" />
+                <div className={showEdu && showCert ? 'lg:col-span-7' : ''}>
+                  <h3 className="flex items-center gap-2 border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
+                    <GraduationCap className="h-5 w-5 text-[#FBBF24]" />
                     Education
                   </h3>
-                  <div className="divide-y divide-[#232730]">
+                  <div className="divide-y divide-[#2A354D]">
                     {EDUCATION.map((edu) => (
                       <div key={edu.id} className="py-6">
-                        <p className="font-mono text-xs text-[#F2B705] tabular-nums">
+                        <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
                           {edu.period}
                         </p>
-                        <h4 className="mt-1.5 font-display text-lg font-semibold text-[#F4F4F6]">
+                        <h4 className="mt-1.5 font-display text-xl font-semibold text-[#F8FAFC]">
                           {edu.degree}
                         </h4>
-                        <p className="mt-1 text-sm text-[#A1A7B4]">{edu.institution}</p>
+                        <p className="mt-1 text-base text-[#CBD5E1]">{edu.institution}</p>
                         {edu.cgpa && (
-                          <p className="mt-2 font-mono text-xs text-[#D0D5DE] tabular-nums">
+                          <p className="mt-2 font-mono text-sm font-semibold text-[#FDE68A] tabular-nums">
                             {edu.cgpa}
                           </p>
                         )}
@@ -295,15 +357,15 @@ export function ResumeSection() {
                           <SgpaChart data={edu.sgpaSeries} cgpa={edu.cgpaValue} />
                         )}
                         {edu.coursework && edu.coursework.length > 0 && (
-                          <div className="mt-4">
-                            <p className="text-xs font-medium text-[#949BA9]">
+                          <div className="mt-5">
+                            <p className="text-sm font-medium text-[#7DD3FC]">
                               Relevant coursework
                             </p>
-                            <ul className="mt-2 flex flex-wrap gap-2">
+                            <ul className="mt-2.5 flex flex-wrap gap-2">
                               {edu.coursework.map((course) => (
                                 <li
                                   key={course}
-                                  className="rounded-md border border-[#232730] bg-[#101216] px-2.5 py-1 text-xs text-[#D0D5DE]"
+                                  className="rounded-md border border-[#334361] bg-[#162033] px-3 py-1.5 text-[13px] font-medium text-[#E2E8F0]"
                                 >
                                   {course}
                                 </li>
@@ -318,15 +380,15 @@ export function ResumeSection() {
               )}
 
               {showCert && (
-                <div className={showEdu && showCert ? 'lg:col-span-6' : ''}>
-                  <h3 className="flex items-center gap-2 border-b border-[#232730] pb-3 font-display text-lg font-semibold text-[#F4F4F6]">
-                    <Award className="h-4 w-4 text-[#F2B705]" />
+                <div className={showEdu && showCert ? 'lg:col-span-5' : ''}>
+                  <h3 className="flex items-center gap-2 border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
+                    <Award className="h-5 w-5 text-[#F97316]" />
                     Certifications
                   </h3>
-                  <div className="divide-y divide-[#232730]">
+                  <div className="mt-5 space-y-4">
                     {CERTIFICATIONS.map((cert) => (
-                      <div key={cert.id} className="py-5">
-                        <h4 className="font-display text-base font-semibold text-[#F4F4F6]">
+                      <div key={cert.id} className="rich-card rounded-xl p-5">
+                        <h4 className="relative z-10 font-display text-base font-semibold leading-snug text-[#F8FAFC]">
                           {cert.title}
                         </h4>
                       </div>
@@ -337,7 +399,7 @@ export function ResumeSection() {
             </div>
           )}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }
