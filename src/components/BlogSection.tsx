@@ -5,7 +5,6 @@ import {
   formatPostDate,
   type PostRecord,
 } from '../lib/supabase';
-import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 interface BlogSectionProps {
   posts: PostRecord[];
@@ -45,17 +44,14 @@ export function BlogSection({ posts, onOpenPost }: BlogSectionProps) {
   const showSearch = posts.length > 1;
 
   return (
-    <section id="blog" className="relative border-b border-[#2A354D] bg-[#121826]/92 py-20 lg:py-24">
-      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="blog" className="relative bg-[#121826]/92 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="heading-ambient-glow">
             <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">05. Blog</p>
             <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Notes &amp; Writing
             </h2>
-            <div className="relative z-10">
-              <SectionHeadingRule />
-            </div>
           </div>
 
           {showSearch && (
@@ -180,14 +176,14 @@ export function BlogSection({ posts, onOpenPost }: BlogSectionProps) {
                     </div>
 
                     <div
-                      className={`mt-6 flex items-center justify-between border-t border-[#2A354D] pt-4 text-sm font-medium text-[#F8FAFC] ${
+                      className={`mt-6 flex items-center justify-between text-sm font-medium text-[#F8FAFC] ${
                         isSinglePost ? 'md:pl-[calc(33.333%+0.5rem)]' : ''
                       }`}
                     >
                       <span className="transition-colors group-hover:text-[#FBBF24]">
                         Read Post
                       </span>
-                      <ArrowUpRight className="h-4 w-4 text-[#CBD5E1] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FBBF24]" />
+                      <ArrowUpRight className="h-4 w-4 text-[#CBD5E1] transition-colors group-hover:text-[#FBBF24]" />
                     </div>
                   </a>
                 </article>
@@ -195,7 +191,7 @@ export function BlogSection({ posts, onOpenPost }: BlogSectionProps) {
             })}
           </div>
         )}
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

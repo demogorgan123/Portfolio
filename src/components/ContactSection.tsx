@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
-import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 export function ContactSection({ hasBlogPosts = false }: { hasBlogPosts?: boolean }) {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -18,8 +17,8 @@ export function ContactSection({ hasBlogPosts = false }: { hasBlogPosts?: boolea
   };
 
   return (
-    <section id="contact" className="relative bg-[#0D111A]/90 py-20 lg:py-24">
-      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="relative bg-[#0D111A]/90 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="heading-ambient-glow lg:col-span-5">
             <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">
@@ -28,9 +27,6 @@ export function ContactSection({ hasBlogPosts = false }: { hasBlogPosts?: boolea
             <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Get in Touch
             </h2>
-            <div className="relative z-10">
-              <SectionHeadingRule />
-            </div>
             <p className="relative z-10 mt-4 flex items-center gap-2 text-base text-[#CBD5E1]">
               <MapPin className="h-4 w-4 text-[#7DD3FC] shrink-0" />
               {PROFILE.location}
@@ -110,7 +106,7 @@ export function ContactSection({ hasBlogPosts = false }: { hasBlogPosts?: boolea
             </div>
           </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

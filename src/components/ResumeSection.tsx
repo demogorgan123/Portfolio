@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { Award, Download, GraduationCap } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -8,14 +7,8 @@ import {
   PROFILE,
   type SgpaPoint,
 } from '../data/portfolioData';
-import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
-  const containerRef = useRef<HTMLElement | null>(null);
-  const pathRef = useRef<SVGPathElement | null>(null);
-  const [pathLength, setPathLength] = useState<number>(0);
-  const [drawn, setDrawn] = useState(false);
-
   const width = 460;
   const height = 200;
   const padLeft = 36;
@@ -50,42 +43,8 @@ function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
     .map((d) => `${d.semester} ${d.value.toFixed(2)}`)
     .join(', ')}. Cumulative CGPA is ${cgpa.toFixed(2)}.`;
 
-  useEffect(() => {
-    const pathEl = pathRef.current;
-    const containerEl = containerRef.current;
-    if (!pathEl || !containerEl) return;
-
-    const totalLen = pathEl.getTotalLength();
-    setPathLength(totalLen);
-
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduced) {
-      setDrawn(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setDrawn(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(containerEl);
-    return () => observer.disconnect();
-  }, [linePath]);
-
   return (
-    <figure
-      ref={containerRef}
-      className="rich-card mt-5 rounded-xl p-4 sm:p-5"
-    >
+    <figure className="rich-card mt-6 rounded-xl p-4 sm:p-5">
       <div className="relative z-10 mb-2 flex flex-wrap items-center justify-between gap-2">
         <figcaption className="text-sm font-semibold text-[#F8FAFC]">
           Semester-wise SGPA
@@ -95,7 +54,7 @@ function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
         </span>
       </div>
 
-      <div className="relative z-10 rounded-lg border border-[#2A354D] bg-[#0F1624] p-1">
+      <div className="relative z-10 rounded-lg bg-[#0F1624] p-1">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="block h-auto max-h-[200px] w-full"
@@ -162,24 +121,14 @@ function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
             strokeOpacity="0.85"
           />
 
-          {/* Self-drawing SGPA connecting line */}
+          {/* Static SGPA connecting line */}
           <path
-            ref={pathRef}
             d={linePath}
             fill="none"
             stroke="url(#sgpaStrokeGrad)"
             strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="sgpa-line-path"
-            style={
-              pathLength > 0
-                ? {
-                    strokeDasharray: pathLength,
-                    strokeDashoffset: drawn ? 0 : pathLength,
-                  }
-                : undefined
-            }
           />
 
           {/* Data points & clean non-overlapping value labels */}
@@ -227,27 +176,16 @@ function SgpaChart({ data, cgpa }: { data: SgpaPoint[]; cgpa: number }) {
   );
 }
 
-type ResumeTab = 'all' | 'experience' | 'education' | 'certifications';
-
 export function ResumeSection() {
-  const [tab, setTab] = useState<ResumeTab>('all');
-
-  const showExp = tab === 'all' || tab === 'experience';
-  const showEdu = tab === 'all' || tab === 'education';
-  const showCert = tab === 'all' || tab === 'certifications';
-
   return (
-    <section id="resume" className="relative border-b border-[#2A354D] bg-[#0D111A]/90 py-20 lg:py-24">
-      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="resume" className="relative bg-[#0D111A]/90 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="heading-ambient-glow">
             <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">04. Resume</p>
             <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
               Experience, Education &amp; Certifications
             </h2>
-            <div className="relative z-10">
-              <SectionHeadingRule />
-            </div>
           </div>
 
           {HAS_RESUME_PDF && (
@@ -262,144 +200,99 @@ export function ResumeSection() {
           )}
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Filter resume sections"
-          className="mt-8 flex flex-wrap items-center gap-1 rounded-lg border border-[#2A354D] bg-[#121826] p-1 w-fit max-w-full"
-        >
-          {(
-            [
-              { id: 'all', label: 'All' },
-              { id: 'experience', label: 'Experience' },
-              { id: 'education', label: 'Education' },
-              { id: 'certifications', label: 'Certifications' },
-            ] as const
-          ).map((item) => {
-            const isActive = tab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setTab(item.id)}
-                className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
-                  isActive
-                    ? 'bg-[#22304A] text-[#FBBF24]'
-                    : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
-                }`}
-              >
-                {item.label}
-              </button>
-            );
-          })}
-        </div>
+        <div className="mt-14 space-y-16">
+          <div>
+            <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
+              Experience
+            </h3>
+            <div className="mt-6 space-y-5">
+              {EXPERIENCE.map((exp) => (
+                <article key={exp.id} className="rich-card grid gap-4 rounded-xl p-6 sm:p-7 md:grid-cols-12 md:gap-6">
+                  <div className="relative z-10 md:col-span-4">
+                    <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
+                      {exp.period}
+                    </p>
+                  </div>
+                  <div className="relative z-10 md:col-span-8">
+                    <h4 className="font-display text-xl font-semibold text-[#F8FAFC]">
+                      {exp.role}
+                    </h4>
+                    <p className="mt-1 text-base font-medium text-[#7DD3FC]">
+                      {exp.organization}
+                    </p>
+                    <p className="mt-3 text-base leading-relaxed text-[#E2E8F0]">
+                      {exp.detail}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
 
-        <div className="mt-10 space-y-12">
-          {showExp && (
-            <div>
-              <h3 className="border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
-                Experience
+          <div className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-[#F8FAFC]">
+                <GraduationCap className="h-5 w-5 text-[#FBBF24]" />
+                Education
               </h3>
-              <div className="mt-6 space-y-5">
-                {EXPERIENCE.map((exp) => (
-                  <article key={exp.id} className="rich-card grid gap-4 rounded-xl p-6 md:grid-cols-12 md:gap-6">
-                    <div className="relative z-10 md:col-span-4">
-                      <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
-                        {exp.period}
+              <div className="mt-6 space-y-10">
+                {EDUCATION.map((edu) => (
+                  <div key={edu.id}>
+                    <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
+                      {edu.period}
+                    </p>
+                    <h4 className="mt-1.5 font-display text-xl font-semibold text-[#F8FAFC]">
+                      {edu.degree}
+                    </h4>
+                    <p className="mt-1 text-base text-[#CBD5E1]">{edu.institution}</p>
+                    {edu.cgpa && (
+                      <p className="mt-2 font-mono text-sm font-semibold text-[#FDE68A] tabular-nums">
+                        {edu.cgpa}
                       </p>
-                    </div>
-                    <div className="relative z-10 md:col-span-8">
-                      <h4 className="font-display text-xl font-semibold text-[#F8FAFC]">
-                        {exp.role}
-                      </h4>
-                      <p className="mt-1 text-base font-medium text-[#7DD3FC]">
-                        {exp.organization}
-                      </p>
-                      <p className="mt-3 text-base leading-relaxed text-[#E2E8F0]">
-                        {exp.detail}
-                      </p>
-                    </div>
-                  </article>
+                    )}
+                    {edu.sgpaSeries && edu.cgpaValue !== undefined && (
+                      <SgpaChart data={edu.sgpaSeries} cgpa={edu.cgpaValue} />
+                    )}
+                    {edu.coursework && edu.coursework.length > 0 && (
+                      <div className="mt-6">
+                        <p className="text-sm font-medium text-[#7DD3FC]">
+                          Relevant coursework
+                        </p>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                          {edu.coursework.map((course) => (
+                            <li
+                              key={course}
+                              className="rounded-md bg-[#162033] px-3 py-1.5 text-[13px] font-medium text-[#E2E8F0]"
+                            >
+                              {course}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
-          )}
 
-          {(showEdu || showCert) && (
-            <div
-              className={`grid gap-12 ${
-                showEdu && showCert ? 'lg:grid-cols-12' : 'grid-cols-1'
-              }`}
-            >
-              {showEdu && (
-                <div className={showEdu && showCert ? 'lg:col-span-7' : ''}>
-                  <h3 className="flex items-center gap-2 border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
-                    <GraduationCap className="h-5 w-5 text-[#FBBF24]" />
-                    Education
-                  </h3>
-                  <div className="divide-y divide-[#2A354D]">
-                    {EDUCATION.map((edu) => (
-                      <div key={edu.id} className="py-6">
-                        <p className="font-mono text-sm font-medium text-[#FBBF24] tabular-nums">
-                          {edu.period}
-                        </p>
-                        <h4 className="mt-1.5 font-display text-xl font-semibold text-[#F8FAFC]">
-                          {edu.degree}
-                        </h4>
-                        <p className="mt-1 text-base text-[#CBD5E1]">{edu.institution}</p>
-                        {edu.cgpa && (
-                          <p className="mt-2 font-mono text-sm font-semibold text-[#FDE68A] tabular-nums">
-                            {edu.cgpa}
-                          </p>
-                        )}
-                        {edu.sgpaSeries && edu.cgpaValue !== undefined && (
-                          <SgpaChart data={edu.sgpaSeries} cgpa={edu.cgpaValue} />
-                        )}
-                        {edu.coursework && edu.coursework.length > 0 && (
-                          <div className="mt-5">
-                            <p className="text-sm font-medium text-[#7DD3FC]">
-                              Relevant coursework
-                            </p>
-                            <ul className="mt-2.5 flex flex-wrap gap-2">
-                              {edu.coursework.map((course) => (
-                                <li
-                                  key={course}
-                                  className="rounded-md border border-[#334361] bg-[#162033] px-3 py-1.5 text-[13px] font-medium text-[#E2E8F0]"
-                                >
-                                  {course}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
-                      </div>
-                    ))}
+            <div className="lg:col-span-5">
+              <h3 className="flex items-center gap-2 font-display text-xl font-semibold text-[#F8FAFC]">
+                <Award className="h-5 w-5 text-[#F97316]" />
+                Certifications
+              </h3>
+              <div className="mt-6 space-y-4">
+                {CERTIFICATIONS.map((cert) => (
+                  <div key={cert.id} className="rich-card rounded-xl p-5">
+                    <h4 className="relative z-10 font-display text-base font-semibold leading-snug text-[#F8FAFC]">
+                      {cert.title}
+                    </h4>
                   </div>
-                </div>
-              )}
-
-              {showCert && (
-                <div className={showEdu && showCert ? 'lg:col-span-5' : ''}>
-                  <h3 className="flex items-center gap-2 border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
-                    <Award className="h-5 w-5 text-[#F97316]" />
-                    Certifications
-                  </h3>
-                  <div className="mt-5 space-y-4">
-                    {CERTIFICATIONS.map((cert) => (
-                      <div key={cert.id} className="rich-card rounded-xl p-5">
-                        <h4 className="relative z-10 font-display text-base font-semibold leading-snug text-[#F8FAFC]">
-                          {cert.title}
-                        </h4>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                ))}
+              </div>
             </div>
-          )}
+          </div>
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

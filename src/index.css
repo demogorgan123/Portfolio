@@ -110,34 +110,24 @@
   background-image: linear-gradient(105deg, #fbbf24 0%, #f59e0b 52%, #ea580c 100%);
   color: #0b0f17;
   box-shadow:
-    0 6px 22px -6px rgba(245, 158, 11, 0.48),
+    0 6px 22px -6px rgba(245, 158, 11, 0.42),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 180ms ease;
+  transition: filter 150ms ease;
 }
 
 .btn-ember-gradient:hover {
-  transform: translateY(-1px);
   filter: brightness(1.06);
-  box-shadow:
-    0 10px 28px -6px rgba(249, 115, 22, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
-/* Lighter elevated cards with visible gradient border & soft hover lift + glow */
+/* Lighter elevated cards with subtle gradient border */
 .rich-card {
   position: relative;
   background: linear-gradient(155deg, rgba(29, 38, 58, 0.96) 0%, rgba(21, 28, 44, 0.96) 100%);
   border: 1px solid transparent;
   background-clip: padding-box;
   box-shadow:
-    0 14px 36px -14px rgba(2, 6, 23, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  transition:
-    transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    0 12px 30px -16px rgba(2, 6, 23, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .rich-card::before {
@@ -149,9 +139,9 @@
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(251, 191, 36, 0.34) 0%,
-    rgba(125, 211, 252, 0.16) 48%,
-    rgba(234, 88, 12, 0.28) 100%
+    rgba(251, 191, 36, 0.24) 0%,
+    rgba(125, 211, 252, 0.12) 48%,
+    rgba(234, 88, 12, 0.2) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -162,58 +152,9 @@
     linear-gradient(#000 0 0);
   mask-composite: exclude;
   z-index: 1;
-  transition: opacity 220ms ease;
 }
 
-.rich-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    0 22px 44px -14px rgba(2, 6, 23, 0.85),
-    0 0 28px -10px rgba(245, 158, 11, 0.32);
-}
-
-/* Scroll reveal fade & slide */
-.scroll-reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.scroll-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* SGPA line self-draw */
-.sgpa-line-path {
-  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes marquee-scroll {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-.animate-marquee-slow {
-  animation: marquee-scroll 38s linear infinite;
-}
-
-/* 2. One-time molten amber-to-orange sweep across name on page load */
-@keyframes molten-sweep {
-  0% {
-    background-position: 140% 50%;
-  }
-  100% {
-    background-position: -60% 50%;
-  }
-}
-
+/* Static amber-to-orange gradient text for the name */
 .name-molten-sweep {
   color: #f8fafc;
 }
@@ -221,18 +162,7 @@
 @media screen {
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
     .name-molten-sweep {
-      background-image: linear-gradient(
-        105deg,
-        #fbbf24 0%,
-        #f59e0b 32%,
-        #f97316 48%,
-        #fde68a 56%,
-        #f59e0b 68%,
-        #fbbf24 85%,
-        #f97316 100%
-      );
-      background-size: 240% 100%;
-      background-position: 0% 50%;
+      background-image: linear-gradient(105deg, #fde68a 0%, #fbbf24 42%, #f97316 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -240,138 +170,7 @@
   }
 }
 
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .name-molten-sweep {
-      animation: molten-sweep 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.12s 1 forwards;
-    }
-  }
-}
-
-/* 3. Scroll-drawn golden rune heading rule */
-.rune-line {
-  transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.rune-marks {
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 0.55s ease-out 0.1s,
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
-}
-
-.rune-rule.is-drawn .rune-line {
-  transform: scaleX(1);
-}
-
-.rune-rule.is-drawn .rune-marks {
-  opacity: 0.95;
-  transform: translateX(0);
-}
-
-/* 4. Slow concentric time rings */
-@keyframes ring-spin-cw {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes ring-spin-ccw {
-  from {
-    transform: rotate(360deg);
-  }
-  to {
-    transform: rotate(0deg);
-  }
-}
-
-.time-ring-outer {
-  animation: ring-spin-cw 160s linear infinite;
-}
-
-.time-ring-mid {
-  animation: ring-spin-ccw 108s linear infinite;
-}
-
-.time-ring-inner {
-  animation: ring-spin-cw 84s linear infinite;
-}
-
-.time-ring-outer.is-paused,
-.time-ring-mid.is-paused,
-.time-ring-inner.is-paused {
-  animation-play-state: paused;
-}
-
-/* 5. Cursor-following energy-shield border glow on project cards */
-.shield-card {
-  --shield-x: -200px;
-  --shield-y: -200px;
-}
-
-.shield-card-glow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: radial-gradient(
-    260px circle at var(--shield-x) var(--shield-y),
-    rgba(251, 191, 36, 0.95),
-    rgba(249, 115, 22, 0.55) 34%,
-    rgba(125, 211, 252, 0.28) 54%,
-    transparent 74%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.shield-card:hover .shield-card-glow,
-.shield-card:focus-within .shield-card-glow {
-  opacity: 1;
-}
-
-/* Open book & candle subtle flicker */
-@keyframes candle-flicker {
-  0%, 100% {
-    transform: scale(1, 1);
-    opacity: 0.92;
-  }
-  25% {
-    transform: scale(0.96, 1.05);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.03, 0.95);
-    opacity: 0.86;
-  }
-  75% {
-    transform: scale(0.98, 1.04);
-    opacity: 0.96;
-  }
-}
-
-.candle-flame {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: candle-flicker 3.2s ease-in-out infinite;
-}
-
-/* Gentle slow drift for lights easter egg specks */
+/* Gentle slow drift for lights easter egg specks (hidden until triggered) */
 @keyframes lights-speck-drift {
   0% {
     transform: translate3d(0, 0, 0);
@@ -394,42 +193,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee-slow,
-  .name-molten-sweep,
-  .time-ring-outer,
-  .time-ring-mid,
-  .time-ring-inner,
-  .candle-flame,
   .lights-speck {
     animation: none;
-  }
-  .lights-speck {
-    display: none;
-  }
-  .scroll-reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .sgpa-line-path {
-    transition: none;
-  }
-  .rich-card:hover {
-    transform: none;
-  }
-  .btn-ember-gradient:hover {
-    transform: none;
-  }
-  .rune-line {
-    transform: scaleX(1);
-    transition: none;
-  }
-  .rune-marks {
-    opacity: 0.95;
-    transform: none;
-    transition: none;
-  }
-  .shield-card-glow {
     display: none;
   }
   .candle-reveal {

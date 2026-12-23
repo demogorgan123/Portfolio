@@ -1,7 +1,6 @@
-import { useState, type ComponentType } from 'react';
+import type { ComponentType } from 'react';
 import { BarChart3, BookOpen, Code2, Wrench } from 'lucide-react';
 import { SKILL_GROUPS } from '../data/portfolioData';
-import { ScrollReveal, SectionHeadingRule } from './AtmosphereEffects';
 
 interface GroupTheme {
   icon: ComponentType<{ className?: string }>;
@@ -45,58 +44,18 @@ const GROUP_THEMES: Record<string, GroupTheme> = {
 const DEFAULT_THEME: GroupTheme = GROUP_THEMES.Programming;
 
 export function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-
-  const visibleGroups =
-    activeCategory === 'All'
-      ? SKILL_GROUPS
-      : SKILL_GROUPS.filter((g) => g.category === activeCategory);
-
-  const tabs = ['All', ...SKILL_GROUPS.map((g) => g.category)];
-
   return (
-    <section id="skills" className="relative border-b border-[#2A354D] bg-[#121826]/92 py-20 lg:py-24">
-      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="heading-ambient-glow">
-            <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">03. Skills</p>
-            <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Programming, Statistics &amp; Tools
-            </h2>
-            <div className="relative z-10">
-              <SectionHeadingRule />
-            </div>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Filter skills by category"
-            className="flex flex-wrap items-center gap-1 rounded-lg border border-[#2A354D] bg-[#0F1624] p-1 w-fit max-w-full"
-          >
-            {tabs.map((tab) => {
-              const isActive = activeCategory === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveCategory(tab)}
-                  className={`min-h-[38px] rounded-md px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FBBF24] ${
-                    isActive
-                      ? 'bg-[#22304A] text-[#FBBF24]'
-                      : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
-                  }`}
-                >
-                  {tab}
-                </button>
-              );
-            })}
-          </div>
+    <section id="skills" className="relative bg-[#121826]/92 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="heading-ambient-glow">
+          <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">03. Skills</p>
+          <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+            Programming, Statistics &amp; Tools
+          </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {visibleGroups.map((group) => {
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {SKILL_GROUPS.map((group) => {
             const theme = GROUP_THEMES[group.category] ?? DEFAULT_THEME;
             const Icon = theme.icon;
             return (
@@ -105,7 +64,7 @@ export function SkillsSection() {
                 className="rich-card rounded-xl p-6"
               >
                 <div className="relative z-10">
-                  <div className="flex items-center gap-3 border-b border-[#2A354D] pb-3.5">
+                  <div className="flex items-center gap-3 pb-4">
                     <span
                       className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border ${theme.accentBg} ${theme.accentBorder} ${theme.accentText}`}
                       aria-hidden="true"
@@ -117,7 +76,7 @@ export function SkillsSection() {
                     </h3>
                   </div>
 
-                  <ul className="mt-4 space-y-2.5 text-base text-[#E2E8F0]">
+                  <ul className="space-y-2.5 text-base text-[#E2E8F0]">
                     {group.items.map((item) => (
                       <li key={item} className="flex items-center gap-2.5 leading-snug">
                         <span
@@ -133,7 +92,7 @@ export function SkillsSection() {
             );
           })}
         </div>
-      </ScrollReveal>
+      </div>
     </section>
   );
 }

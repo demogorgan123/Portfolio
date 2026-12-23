@@ -46,9 +46,9 @@ export function HeroEmbers() {
       x: Math.random() * width,
       y: randomY ? Math.random() * height : height + 10 + Math.random() * 28,
       vx: (Math.random() - 0.5) * 0.3,
-      vy: -(0.35 + Math.random() * 0.65),
-      size: 1.3 + Math.random() * 1.9,
-      alpha: 0.42 + Math.random() * 0.44,
+      vy: -(0.22 + Math.random() * 0.38),
+      size: 1.1 + Math.random() * 1.4,
+      alpha: 0.14 + Math.random() * 0.16,
       phase: Math.random() * Math.PI * 2,
       hue: hues[Math.floor(Math.random() * hues.length)],
     });
@@ -94,10 +94,10 @@ export function HeroEmbers() {
         const a = Math.max(0, e.alpha * heightFade * flicker);
 
         ctx.save();
-        ctx.globalAlpha = a * 0.45;
+        ctx.globalAlpha = a * 0.28;
         ctx.fillStyle = e.hue;
         ctx.beginPath();
-        ctx.arc(e.x, e.y, e.size * 3.2, 0, Math.PI * 2);
+        ctx.arc(e.x, e.y, e.size * 2.6, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.globalAlpha = a;
@@ -825,7 +825,7 @@ export function OpenBookCandle() {
   const isBright = revealed || hovered;
 
   return (
-    <div className="mt-8 border-t border-[#2A354D] pt-6">
+    <div className="mt-8 pt-4">
       <button
         type="button"
         onClick={() => setRevealed((prev) => !prev)}
@@ -905,8 +905,8 @@ export function OpenBookCandle() {
             <rect x="81" y="25" width="6" height="14" rx="1" stroke="#CBD5E1" strokeWidth="1.25" />
             {/* Wick */}
             <line x1="84" y1="25" x2="84" y2="22" stroke="#E2E8F0" strokeWidth="1" strokeLinecap="round" />
-            {/* Flickering flame */}
-            <g className="candle-flame">
+            {/* Static minimal flame */}
+            <g>
               <path
                 d="M84 10 C87.2 15, 87.8 19.5, 84 22 C80.2 19.5, 80.8 15, 84 10 Z"
                 fill={isBright ? '#FDE68A' : '#F97316'}

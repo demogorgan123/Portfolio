@@ -17,9 +17,7 @@ import { AdminPage } from './components/AdminPage';
 import { ContactSection } from './components/ContactSection';
 import {
   DragonEmberBurst,
-  FooterSnow,
   LightsEasterEgg,
-  TimeRingsBackground,
 } from './components/AtmosphereEffects';
 import { fetchPublishedPosts, type PostRecord } from './lib/supabase';
 import { HAS_RESUME_PDF, PROFILE } from './data/portfolioData';
@@ -118,7 +116,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#0D111A] text-[#F1F5F9]">
-      <TimeRingsBackground />
       <DragonEmberBurst />
       <LightsEasterEgg
         active={lightsActive}
@@ -153,8 +150,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="relative z-10 overflow-hidden border-t border-[#2A354D] bg-[#121826] pt-9 pb-[calc(2.25rem+env(safe-area-inset-bottom,0px))] safe-x">
-        <FooterSnow />
+      <footer className="relative z-10 overflow-hidden bg-[#121826] pt-12 pb-[calc(3rem+env(safe-area-inset-bottom,0px))] safe-x">
         <div className="relative z-10 mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-sm text-[#CBD5E1] sm:flex-row sm:items-center sm:px-6 lg:px-8">
           <p
             onPointerDown={handleFooterPointerDown}

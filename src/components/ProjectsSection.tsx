@@ -3,31 +3,6 @@ import { createPortal } from 'react-dom';
 import { ArrowUpRight, Github, X, ZoomIn } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { ProjectVisual } from './VisualMarks';
-import {
-  CountUpNumber,
-  ScrollReveal,
-  SectionHeadingRule,
-  ShieldCard,
-} from './AtmosphereEffects';
-
-function renderProjectDescription(id: string, description: string) {
-  if (id === 'seer-cancer-analysis' && description.includes('4.2 million')) {
-    const [before, after] = description.split('4.2 million');
-    return (
-      <>
-        {before}
-        <CountUpNumber
-          target={4.2}
-          decimals={1}
-          suffix=" million"
-          className="font-semibold text-[#FBBF24]"
-        />
-        {after}
-      </>
-    );
-  }
-  return description;
-}
 
 export function ProjectsSection() {
   const [enlargedImage, setEnlargedImage] = useState<{ src: string; alt: string } | null>(null);
@@ -44,24 +19,21 @@ export function ProjectsSection() {
   }, [enlargedImage]);
 
   return (
-    <section id="projects" className="relative border-b border-[#2A354D] bg-[#0D111A]/90 py-20 lg:py-24">
-      <ScrollReveal className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="projects" className="relative bg-[#0D111A]/90 py-24 lg:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="heading-ambient-glow">
           <p className="relative z-10 text-sm font-semibold text-[#FBBF24]">02. Projects</p>
           <h2 className="gradient-heading relative z-10 mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
             Featured Projects
           </h2>
-          <div className="relative z-10">
-            <SectionHeadingRule />
-          </div>
         </div>
 
         {/* Featured Projects (2 large cards) */}
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-12 grid gap-8 md:grid-cols-2">
           {featured.map((project) => (
-            <ShieldCard
+            <article
               key={project.id}
-              className="rich-card flex flex-col rounded-xl"
+              className="rich-card flex flex-col overflow-hidden rounded-xl"
             >
               {project.imageSrc ? (
                 <button
@@ -73,7 +45,7 @@ export function ProjectsSection() {
                     })
                   }
                   aria-label={`Enlarge image: ${project.imageAlt ?? project.title}`}
-                  className="group relative z-10 block w-full cursor-zoom-in overflow-hidden border-b border-[#2A354D] bg-[#0B0F17] p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FBBF24]"
+                  className="group relative z-10 block w-full cursor-zoom-in overflow-hidden bg-[#0B0F17] p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FBBF24]"
                 >
                   <img
                     src={project.imageSrc}
@@ -89,27 +61,27 @@ export function ProjectsSection() {
                   </span>
                 </button>
               ) : project.visualType ? (
-                <div className="relative z-10 h-48 overflow-hidden border-b border-[#2A354D] bg-[#101726] sm:h-52">
+                <div className="relative z-10 h-48 overflow-hidden bg-[#101726] sm:h-52">
                   <ProjectVisual type={project.visualType} />
                 </div>
               ) : null}
 
-              <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div className="relative z-10 flex flex-1 flex-col justify-between p-6 sm:p-8">
                 <div>
                   <h3 className="font-display text-2xl font-semibold tracking-tight text-[#F8FAFC]">
                     {project.title}
                   </h3>
                   <p className="mt-3 text-base leading-relaxed text-[#E2E8F0]">
-                    {renderProjectDescription(project.id, project.description)}
+                    {project.description}
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-[#2A354D] pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap gap-2">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[#334361] bg-[#121B2E]/90 px-2.5 py-1 font-mono text-[13px] text-[#CBD5E1]"
+                        className="rounded-md bg-[#121B2E]/90 px-2.5 py-1 font-mono text-[13px] text-[#CBD5E1]"
                       >
                         {tag}
                       </span>
@@ -130,19 +102,19 @@ export function ProjectsSection() {
                   )}
                 </div>
               </div>
-            </ShieldCard>
+            </article>
           ))}
         </div>
 
         {/* More Projects (3 smaller cards) */}
-        <div className="mt-14">
-          <h3 className="border-b border-[#2A354D] pb-3 font-display text-xl font-semibold text-[#F8FAFC]">
+        <div className="mt-20">
+          <h3 className="font-display text-xl font-semibold text-[#F8FAFC]">
             More Projects
           </h3>
 
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {more.map((project) => (
-              <ShieldCard
+              <article
                 key={project.id}
                 className="rich-card flex flex-col justify-between rounded-xl p-6"
               >
@@ -155,12 +127,12 @@ export function ProjectsSection() {
                   </p>
                 </div>
 
-                <div className="relative z-10 mt-5 flex items-center justify-between gap-3 border-t border-[#2A354D] pt-4">
+                <div className="relative z-10 mt-6 flex items-center justify-between gap-3">
                   <div className="flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded border border-[#334361] bg-[#121B2E]/90 px-2 py-0.5 font-mono text-[13px] text-[#CBD5E1]"
+                        className="rounded bg-[#121B2E]/90 px-2 py-0.5 font-mono text-[13px] text-[#CBD5E1]"
                       >
                         {tag}
                       </span>
@@ -178,11 +150,11 @@ export function ProjectsSection() {
                     </a>
                   )}
                 </div>
-              </ShieldCard>
+              </article>
             ))}
           </div>
         </div>
-      </ScrollReveal>
+      </div>
 
       {/* Enlarged chart lightbox modal */}
       {enlargedImage &&
