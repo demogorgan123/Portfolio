@@ -1,10 +1,11 @@
-import { Award, Download, GraduationCap } from 'lucide-react';
+import { Award, Download, GraduationCap, Users } from 'lucide-react';
 import {
   CERTIFICATIONS,
   EDUCATION,
   EXPERIENCE,
   HAS_RESUME_PDF,
   PROFILE,
+  VOLUNTEERING,
   type SgpaPoint,
 } from '../data/portfolioData';
 
@@ -285,6 +286,20 @@ export function ResumeSection() {
                   <div key={cert.id} className="rich-card rounded-xl p-5">
                     <h4 className="relative z-10 font-display text-base font-semibold leading-snug text-[#F8FAFC]">
                       {cert.title}
+                    </h4>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="mt-12 flex items-center gap-2 font-display text-xl font-semibold text-[#F8FAFC]">
+                <Users className="h-5 w-5 text-[#7DD3FC]" />
+                Volunteering
+              </h3>
+              <div className="mt-6 space-y-4">
+                {VOLUNTEERING.map((item) => (
+                  <div key={item.id} className="rich-card rounded-xl p-5">
+                    <h4 className="relative z-10 font-display text-base font-semibold leading-snug text-[#F8FAFC]">
+                      {item.title}
                     </h4>
                   </div>
                 ))}

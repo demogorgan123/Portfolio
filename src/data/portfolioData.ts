@@ -99,7 +99,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: 'programming',
     category: 'Programming',
-    items: ['Python', 'C', 'SQL'],
+    items: ['Python', 'C', 'SQL', 'HTML'],
   },
   {
     id: 'statistics',
@@ -118,6 +118,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       'Google Colab',
       'Excel',
       'Git',
+      'Linux (Mint, CLI basics)',
     ],
   },
   {
@@ -225,5 +226,17 @@ export const CERTIFICATIONS: CertificationEntry[] = [
   {
     id: 'statistella',
     title: 'Certificate of Participation: Statistella Data Analytics Competition, B.A.S.H 8.0',
+  },
+];
+
+export interface VolunteeringEntry {
+  id: string;
+  title: string;
+}
+
+export const VOLUNTEERING: VolunteeringEntry[] = [
+  {
+    id: 'aakaksha-it-team',
+    title: 'IT Team, Aakaksha Youth Festival',
   },
 ];
